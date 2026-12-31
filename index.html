@@ -10,7 +10,13 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; media-src 'none'; connect-src 'none'; font-src 'none'; worker-src 'none'; object-src 'none'; manifest-src 'none'; base-uri 'none'; form-action 'none'" />
 <meta name="referrer" content="no-referrer" />
 <meta name="author" content="Shahida Kaleem" />
-<meta name="description" content="Scooter Safar — Design by Shahida Kaleem and Co-ordinate by Hadia Kaleem." />
+<meta name="description" content="Scooter Safar — baarish ke baad wali purani gali mein lantern pohanchayein. Design by Shahida Kaleem, Co-ordinate by Hadia Kaleem." />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Scooter Safar" />
+<meta property="og:description" content="900 meter ki manzil, 3 lanes, jump aur slide — lantern jama karain aur doston se muqabla karain. Design by Shahida Kaleem, Co-ordinate by Hadia Kaleem." />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Scooter Safar" />
+<meta name="twitter:description" content="900 meter ki manzil, 3 lanes, jump aur slide — lantern jama karain aur doston se muqabla karain." />
 <link rel="icon" href="data:," />
 <title>Scooter Safar</title>
 <style>
@@ -62,7 +68,7 @@
   .sysBtn {
     min-height:44px; padding:6px 14px; border-radius:99px; cursor:pointer;
     background:rgba(26,12,38,.88); color:#f3e5c0; border:1px solid rgba(217,164,65,.55);
-    font:700 12px/1 inherit; touch-action:none;
+    font-family:inherit; font-size:12px; font-weight:700; line-height:1; touch-action:none;
     box-shadow:0 4px 12px rgba(0,0,0,.4);
   }
   .sysBtn:active { background:rgba(84,36,96,.8); }
@@ -78,7 +84,7 @@
     width:74px; height:74px; border-radius:50%; cursor:pointer; touch-action:none;
     border:2px solid rgba(217,164,65,.75); color:#fdf6e0;
     background:radial-gradient(circle at 35% 30%, rgba(120,60,140,.85), rgba(38,16,54,.88) 70%);
-    font:800 13px/1.15 inherit; box-shadow:0 6px 18px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,240,200,.35);
+    font-family:inherit; font-size:13px; font-weight:800; line-height:1.15; box-shadow:0 6px 18px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,240,200,.35);
     display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px;
   }
   .ctl .arr { font-size:22px; line-height:1; color:#ffd97a; }
@@ -173,7 +179,7 @@
   }
   .bigBtn {
     margin-top:11px; min-height:54px; width:100%; border:none; border-radius:13px; cursor:pointer;
-    font:800 17px/1 inherit; color:#2a1602; letter-spacing:.02em;
+    font-family:inherit; font-size:17px; font-weight:800; line-height:1; color:#2a1602; letter-spacing:.02em;
     background:linear-gradient(180deg,#f4cd6b,#d9a441 55%,#b9832a);
     box-shadow:0 8px 22px rgba(217,164,65,.4), inset 0 1px 0 rgba(255,255,255,.6);
   }
@@ -189,7 +195,7 @@
   #pauseCard { top:50%; transform:translate(-50%,-50%); display:none; }
   .ghostBtn {
     margin-top:9px; min-height:46px; width:100%; border-radius:13px; cursor:pointer;
-    font:800 15px/1 inherit; color:#f3e5c0; background:rgba(247,236,210,.08);
+    font-family:inherit; font-size:15px; font-weight:800; line-height:1; color:#f3e5c0; background:rgba(247,236,210,.08);
     border:1px solid rgba(217,164,65,.6);
   }
   .ghostBtn:active { transform:scale(.98); }
@@ -228,6 +234,32 @@
     #minimap { width:24px; right:10px; height:30vh; top:33%; }
     #miniLab { font-size:8px; }
     .howGrid .how .tx { font-size:10px; }
+  }
+  .shareBtn { display:block; text-decoration:none; text-align:center; padding-top:13px; }
+  @media (max-width:480px) {
+    .chips { display:none; } /* phone par menu chhota, scooter nazar aaye */
+  }
+  /* Phone terha (landscape): choti height par card oopar se shuru ho,
+     chips aur lambi hidayat chhup jayein taake Start button hamesha dikhe */
+  @media (max-height:540px) {
+    .card {
+      top: calc(58px + env(safe-area-inset-top, 0px)); bottom:auto;
+      transform:translateX(-50%);
+      max-height: calc(100dvh - 66px - env(safe-area-inset-top, 0px) - max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+      padding:10px 16px 9px;
+    }
+    #startCard { bottom:auto; }
+    #endCard, #pauseCard { transform:translateX(-50%); }
+    .card h1 { font-size:23px; }
+    .card p { font-size:12.5px; margin:2px 0; }
+    .card .chips, .card .howGrid, .card p.small { display:none; }
+    .bigBtn { min-height:46px; margin-top:7px; font-size:16px; }
+    .ghostBtn { min-height:42px; margin-top:7px; }
+    .shareBtn { padding-top:11px; }
+    .credits { margin-top:6px; padding-top:5px; font-size:11px; }
+    #endStars { font-size:26px; }
+    #endStats { margin:5px 0 0; gap:6px 16px; }
+    #endStats .st .val { font-size:19px; }
   }
   @media (prefers-reduced-motion: reduce) { #popup { transition:none; } }
 </style>
@@ -275,11 +307,11 @@
 <div id="startCard" class="card">
   <h1>Scooter <span class="gold">Safar</span></h1>
   <p>Baarish ke baad wali purani gali mein sunehray lantern pohanchayein.</p>
-  <p><b>900 meter</b> ki manzil · 3 lanes mein dodain · phir chahein to <b>Endless</b> chalain</p>
+  <p><b>900 meter</b> ki manzil · 3 lanes · phir <b>Endless</b></p>
   <div class="howGrid">
-    <div class="how"><div class="ic">◀ ▶</div><div class="tx">Swipe ya button se lane badlain</div></div>
-    <div class="how"><div class="ic">▲ ▼</div><div class="tx">Jump/Slide daba ke rakhein, chhodne par khatam</div></div>
-    <div class="how"><div class="ic">✦</div><div class="tx">Orbs, Magnet, Shield aur Boost pad</div></div>
+    <div class="how"><div class="ic">◀ ▶</div><div class="tx">Lane badlain</div></div>
+    <div class="how"><div class="ic">▲ ▼</div><div class="tx">Jump/Slide daba ke rakhein</div></div>
+    <div class="how"><div class="ic">✦</div><div class="tx">Magnet, Shield, Boost</div></div>
   </div>
   <div class="chips">
     <span class="chip">3 zindagi</span><span class="chip">Combo x4 tak</span>
@@ -287,7 +319,7 @@
   </div>
   <p id="startBest"></p>
   <button class="bigBtn" id="btnStart" type="button">Game Shuru Karain</button>
-  <p class="small">Phone: swipe karke ungli rakhein ya button daba ke rakhein &nbsp;·&nbsp; Computer: Arrow keys / WASD daba ke rakhein, Race: Shift</p>
+  <p class="small">Phone: swipe ya button daba ke rakhein &nbsp;·&nbsp; Computer: Arrow / WASD, Race: Shift</p>
   <p class="credits">Design by <b>Shahida Kaleem</b><br>Co-ordinate by <b>Hadia Kaleem</b> — game khel kar galtiyan batayein</p>
 </div>
 
@@ -306,6 +338,7 @@
   <p id="bestLine"></p>
   <button class="bigBtn" id="btnEndless" type="button" style="display:none">Endless Chalain ∞</button>
   <button class="ghostBtn" id="btnRestart" type="button">Dobara Khelain</button>
+  <a class="ghostBtn shareBtn" id="btnShare" target="_blank" rel="noopener noreferrer" href="https://wa.me/?text=Scooter%20Safar%20khelain!">WhatsApp par Score Share Karain</a>
   <p class="credits">Design by <b>Shahida Kaleem</b> &nbsp;·&nbsp; Co-ordinate by <b>Hadia Kaleem</b></p>
 </div>
 
@@ -5045,7 +5078,7 @@ function initGame() {
     e.preventDefault();
     if (state === "playing") togglePause();
     errBox.style.display = "block";
-    errBox.textContent = "3D screen ruk gayi hai (graphics context lost). Page dobara kholein, game wahin se shuru ho jayega.";
+    errBox.textContent = "3D screen ruk gayi hai (graphics context lost). Page dobara kholein, game shuru se chalega.";
   });
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -5927,11 +5960,15 @@ function initGame() {
     var g = buildLantern(1.05);
     var ring = mesh(new THREE.TorusGeometry(0.55, 0.03, 8, 28), M.gold, 0, -0.62, 0, g);
     ring.rotation.x = Math.PI / 2;
+    /* sunehra chamakta ring: jama karne wala lantern sajawati se alag dikhe */
+    var halo = mesh(new THREE.TorusGeometry(0.64, 0.045, 10, 36),
+      new THREE.MeshBasicMaterial({ color: 0xffd97a }), 0, 0, 0, g);
+    halo.renderOrder = 6;
     var streak = reflectionStreak(0.8, 3.6, 0.34);
     streak.position.set(0, -1.28, 1.4); g.add(streak);
     g.visible = false;
     scene.add(g);
-    return { obj: g, active: false, spin: Math.random() * 6 };
+    return { obj: g, active: false, spin: Math.random() * 6, halo: halo };
   }
   function makeCrate() {
     var g = new THREE.Group();
@@ -6268,12 +6305,27 @@ function initGame() {
   var HOVER_Y = 1.42; /* Jump daba ke rakhein to scooter itni oonchai par ruki rahegi */
   var magnetTimer = 0, shieldActive = false, boostTimer = 0, orbStreak = 0;
   var endless = false, finishedOnce = false, finishStars = 0, nextMilestone = 300;
+  var endedAt = 0; /* result screen ke 1 second tak keyboard se restart nahi */
   var powerSpawnDist = 150, powerCount = 0, laneRepeatTimer = 0, prevSteer = 0;
   var laneBufferDir = 0, laneBufferTimer = 0; /* input buffering: tez doosra dabao zaya nahi hota */
   var slideGrace = 0; /* Slide chhodne ke baad bhi chhoti si mohlat */
   var hintedBarrier = false, hintedSign = false; /* pehli rukawat par rehnumai */
   var padRace = false, padBrake = false;
   var bestScore = 0, splashTimer = 0, baseFov = 62;
+  var savedSound = null, savedQuality = null;
+  try {
+    var sv = window.localStorage.getItem("lanternScooterSound");
+    if (sv === "on" || sv === "off") savedSound = sv;
+    var qv = window.localStorage.getItem("lanternScooterQuality");
+    if (qv === "auto" || qv === "high" || qv === "low") savedQuality = qv;
+  } catch (e) { /* storage band ho to default setting chalegi */ }
+  if (savedSound) {
+    audio.muted = savedSound === "off";
+    document.getElementById("btnSound").textContent = audio.muted ? "Aawaz: Band" : "Aawaz: On";
+  }
+  function saveSetting(key, value) {
+    try { window.localStorage.setItem(key, value); } catch (e) {}
+  }
   try {
     var savedBest = Number(window.localStorage.getItem("lanternScooterBestScore"));
     if (isFinite(savedBest) && savedBest > 0) {
@@ -6301,7 +6353,7 @@ function initGame() {
     { dpr: 1.4,  rain: 190, shadow: 0,    streak: 0,    spray: 1, splash: 0 },
     { dpr: 1.2,  rain: 130, shadow: 0,    streak: 0,    spray: 0, splash: 0 }     /* Low */
   ];
-  var qualityMode = "auto";
+  var qualityMode = savedQuality || "auto";
   var autoLevel = softwareGL ? 4 : 1;
   var qualityLevel = autoLevel;
   var qualityHigh = qualityLevel <= 1;
@@ -6445,14 +6497,25 @@ function initGame() {
     holdStack = [];
     input.jump = false;
     input.slide = false;
+    /* Race/Brake/Left/Right bhi saaf: window badalne par koi input atka na rahe */
+    input.race = false;
+    input.brake = false;
+    input.left = false;
+    input.right = false;
+    padRace = false;
+    padBrake = false;
+    if (typeof btnRace !== "undefined" && btnRace) btnRace.classList.remove("held");
+    if (typeof btnBrake !== "undefined" && btnBrake) btnBrake.classList.remove("held");
+    if (typeof btnLeft !== "undefined" && btnLeft) btnLeft.classList.remove("held");
+    if (typeof btnRight !== "undefined" && btnRight) btnRight.classList.remove("held");
     syncHoldButtons();
   }
   function handleCrash(e, kind) {
     /* boost mein crate/rukawat toot jati hai */
-    if (boostTimer > 0 && (kind === "crate" || kind === "barrier")) {
+    if (boostTimer > 0 && (kind === "crate" || kind === "barrier" || kind === "sign")) {
       e.active = false; e.obj.visible = false;
       score += 50; popup("Boost se tora! +50");
-      thud(); emitSpray(playerX, 0.7, 0.4, 16, 3.6, 2.4, 3.6, 0xffd98a);
+      thud(); emitSpray(playerX, kind === "sign" ? 1.7 : 0.7, 0.4, 16, 3.6, 2.4, 3.6, 0xffd98a);
       updateHUD(); return;
     }
     if (shieldActive) {
@@ -6508,6 +6571,7 @@ function initGame() {
     updateHUD();
   }
   function startGame() {
+    if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
     initAudio();
     resetGame();
     state = "playing";
@@ -6527,7 +6591,9 @@ function initGame() {
     el.endTitle.appendChild(span);
   }
   function endGame(finished) {
+    endedAt = Date.now();
     clearHolds(); /* button daba reh jaye tab bhi agli game mein atka na rahe */
+    if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
     state = "ended";
     document.body.className = "ended";
     var stars = 0;
@@ -6536,7 +6602,7 @@ function initGame() {
       var bonus = lives * 200 + Math.max(0, 600 - Math.floor(elapsed) * 4);
       score += bonus;
       setEndTitle("Manzil ", "Mil Gayi!");
-      el.endMsg.textContent = "Saaray lantern waqt par pohanch gaye. Bonus: +" + bonus +
+      el.endMsg.textContent = "Aap ne " + lanternCount + " lantern jama kiye aur manzil par pohanch gaye. Bonus: +" + bonus +
         ". Ab chahein to Endless chalain — raftaar barhti jayegi!";
       blip(660, 990, 0.35, "sine", 0.12);
       setTimeout(function () { blip(880, 1320, 0.4, "sine", 0.12); }, 180);
@@ -6575,6 +6641,11 @@ function initGame() {
     el.endCombo.textContent = "x" + bestMult;
     el.endNear.textContent = nearCount;
     el.endDist.textContent = Math.floor(distance) + " m";
+    var shareText = "Main ne Scooter Safar mein " + score + " score banaya, " +
+      lanternCount + " lantern jama kiye aur " + Math.floor(distance) +
+      " meter chalaya! Aap bhi khelain: https://classkliyeid-glitch.github.io/scooter-safar/";
+    document.getElementById("btnShare").href =
+      "https://wa.me/?text=" + encodeURIComponent(shareText);
     el.endCard.style.display = "block";
     combo = 0; updateComboUI(); updatePowerUI();
     updateHUD();
@@ -6761,9 +6832,20 @@ function initGame() {
 
   window.addEventListener("keydown", function (e) {
     var codes = ["ArrowLeft","ArrowRight","ArrowUp","ArrowDown","Space","KeyA","KeyD","KeyW","KeyS"];
+    /* 9: focus kisi dikhai dene walay button/link par ho to Enter/Space
+       usi ko dabaye, game khud shuru na ho (masalan Aawaz button) */
+    var ae = document.activeElement;
+    var focusedControl = ae && (ae.tagName === "BUTTON" || ae.tagName === "A") &&
+      ae.offsetParent !== null;
+    if (state !== "playing" && focusedControl &&
+        (e.code === "Enter" || e.code === "Space")) return;
     if (codes.indexOf(e.code) >= 0) e.preventDefault();
+    /* 2: daba hua Space/Enter (repeat) game shuru/restart na kare */
+    if (e.repeat && (e.code === "Enter" || e.code === "Space" || e.code === "KeyE")) return;
     if (state === "menu" && (e.code === "Enter" || e.code === "Space")) { startGame(); return; }
     if (state === "ended") {
+      /* result screen kam az kam 1 second dikhe, phir hi restart ho */
+      if (Date.now() - endedAt < 1000) return;
       if (e.code === "KeyE" && finishedOnce && !endless) { continueEndless(); return; }
       if (e.code === "Enter" || e.code === "Space") { startGame(); return; }
     }
@@ -6815,12 +6897,28 @@ function initGame() {
     if (document.hidden) {
       clearHolds();
       if (state === "playing") togglePause();
+      /* tab chhup jaye to engine aur baarish ki aawaz band */
+      if (audio.ctx && audio.ctx.suspend) {
+        var sp = audio.ctx.suspend();
+        if (sp && sp.catch) sp.catch(function () {});
+      }
+    } else if (audio.ctx && audio.ctx.resume) {
+      var rp = audio.ctx.resume();
+      if (rp && rp.catch) rp.catch(function () {});
+    }
+  });
+  window.addEventListener("pagehide", function () {
+    clearHolds();
+    if (audio.ctx && audio.ctx.suspend) {
+      var pp = audio.ctx.suspend();
+      if (pp && pp.catch) pp.catch(function () {});
     }
   });
 
   document.getElementById("btnSound").addEventListener("click", function () {
     initAudio();
     audio.muted = !audio.muted;
+    saveSetting("lanternScooterSound", audio.muted ? "off" : "on");
     this.textContent = audio.muted ? "Aawaz: Band" : "Aawaz: On";
     if (audio.master) audio.master.gain.value = audio.muted ? 0 : 0.9;
   });
@@ -6852,6 +6950,7 @@ function initGame() {
   }
   document.getElementById("btnQuality").addEventListener("click", function () {
     qualityMode = qualityMode === "auto" ? "high" : (qualityMode === "high" ? "low" : "auto");
+    saveSetting("lanternScooterQuality", qualityMode);
     applyQuality();
     popup(qualityMode === "auto" ? "Quality Auto — phone ke hisaab se khud adjust hogi"
       : qualityMode === "high" ? "Quality High — zyada chamak"
@@ -7079,6 +7178,11 @@ function initGame() {
       if (!e.active) return;
       e.obj.rotation.y += dt * 2.4;
       e.obj.position.y = 1.35 + Math.sin(t * 2.6 + e.spin) * 0.14;
+      if (e.halo) {
+        e.halo.rotation.z += dt * 2.2;
+        var haloPulse = 1 + Math.sin(t * 5 + e.spin) * 0.08;
+        e.halo.scale.set(haloPulse, haloPulse, 1);
+      }
       if (e.obj.userData.glow) {
         e.obj.userData.glow.material.opacity = 0.45 + Math.sin(t * 4 + e.spin) * 0.2;
         var glowPulse = 1.05 * (1 + Math.sin(t * 4 + e.spin) * 0.09);
