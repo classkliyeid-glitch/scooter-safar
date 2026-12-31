@@ -38,7 +38,8 @@
       linear-gradient(180deg, rgba(62,20,72,.05) 0%, rgba(0,0,0,0) 26%, rgba(0,0,0,0) 74%, rgba(8,44,34,.09) 100%);
   }
   #speedLines {
-    position:fixed; inset:-12%; pointer-events:none; z-index:6; opacity:0;
+    position:fixed; inset:0; pointer-events:none; z-index:6; opacity:0;
+    will-change:opacity; transform:translateZ(0);
     background:repeating-conic-gradient(from 0deg at 50% 50%, rgba(255,240,200,0) 0deg 5.5deg, rgba(255,240,200,.20) 6deg 6.35deg, rgba(255,240,200,0) 6.9deg 12deg);
     -webkit-mask-image:radial-gradient(ellipse at center, transparent 46%, #000 88%);
             mask-image:radial-gradient(ellipse at center, transparent 46%, #000 88%);
@@ -63,7 +64,7 @@
   #progressWrap { flex:1; min-width:60px; padding-top:4px; }
   #progressLab { display:flex; justify-content:space-between; font-size:10px; letter-spacing:.12em; text-transform:uppercase; color:#e8d9ae; font-weight:700; text-shadow:0 1px 3px rgba(0,0,0,.8); margin-bottom:4px; font-variant-numeric:tabular-nums;}
   #progressTrack { height:8px; border-radius:99px; background:rgba(20,10,30,.65); border:1px solid rgba(217,164,65,.5); overflow:hidden; }
-  #progressFill { height:100%; width:0%; border-radius:99px; background:linear-gradient(90deg,#0e7a55,#d9a441); transition:width .2s linear; }
+  #progressFill { height:100%; width:100%; border-radius:99px; background:linear-gradient(90deg,#0e7a55,#d9a441); transform:scaleX(0); transform-origin:left center; transition:transform .15s linear; will-change:transform; }
   #sysBtns { display:flex; gap:6px; justify-content:flex-end; margin-top:6px; pointer-events:auto; }
   .sysBtn {
     min-height:46px; padding:8px 16px; pointer-events:auto; border-radius:99px; cursor:pointer;
@@ -75,32 +76,41 @@
   /* ---------- Touch controls ---------- */
   #controls {
     position:fixed; left:0; right:0; z-index:10;
-    bottom: calc(10px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+    bottom: calc(18px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
     display:flex; justify-content:space-between; align-items:flex-end;
-    padding:0 12px; pointer-events:none; touch-action:none;
+    padding:0 10px; pointer-events:none; touch-action:none;
   }
   .ctlGroup { display:flex; gap:10px; pointer-events:auto; }
   .ctl {
-    width:78px; height:78px; pointer-events:auto; border-radius:50%; cursor:pointer; touch-action:none;
-    border:2px solid rgba(217,164,65,.75); color:#fdf6e0;
+    width:min(92px, 21.5vw); height:min(92px, 21.5vw); pointer-events:auto; border-radius:50%; cursor:pointer; touch-action:none;
+    border:2.5px solid rgba(217,164,65,.8); color:#fdf6e0;
     background:radial-gradient(circle at 35% 30%, rgba(120,60,140,.85), rgba(38,16,54,.88) 70%);
-    font-family:inherit; font-size:13px; font-weight:800; line-height:1.15; box-shadow:0 6px 18px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,240,200,.35);
-    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px;
+    font-family:inherit; font-size:15px; font-weight:800; line-height:1.15; box-shadow:0 6px 18px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,240,200,.35);
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px;
   }
-  .ctl .arr { font-size:22px; line-height:1; color:#ffd97a; }
+  .ctl .arr { font-size:28px; line-height:1; color:#ffd97a; }
   .ctl:active { transform:scale(.95); }
   .ctl.held { background:radial-gradient(circle at 35% 30%, rgba(20,140,95,.95), rgba(8,64,46,.92) 70%); transform:scale(.94); }
-  .ctl.race { background:radial-gradient(circle at 35% 30%, rgba(190,130,40,.9), rgba(92,54,10,.9) 72%); }
+  .ctl.race { background:radial-gradient(circle at 35% 30%, rgba(190,130,40,.92), rgba(92,54,10,.92) 72%); }
   .ctl.race.held { background:radial-gradient(circle at 35% 30%, rgba(255,190,70,.98), rgba(150,88,14,.95) 72%); }
-  body.menu #controls, body.ended #controls { display:none; }
+  .ctl.brake { background:radial-gradient(circle at 35% 30%, rgba(165,60,70,.92), rgba(74,20,34,.92) 72%); }
+  .ctl.brake.held { background:radial-gradient(circle at 35% 30%, rgba(230,90,90,.98), rgba(120,30,40,.95) 72%); }
+  /* Raftaar walay button: dayein side par, neechay walay buttons ke oopar,
+     hamesha screen ke andar aur saaf nazar aanay walay */
+  #speedControls {
+    position:fixed; right:10px; z-index:11;
+    bottom: calc(18px + min(92px, 21.5vw) + 12px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+    display:flex; flex-direction:column; gap:10px; pointer-events:none; touch-action:none;
+  }
+  .ctl.speed { width:min(92px, 22vw); height:min(92px, 22vw); pointer-events:auto; }
+  .ctl.speed small { font-size:11px; font-weight:700; color:#ffe9b0; line-height:1; }
+  body.menu #controls, body.ended #controls,
+  body.menu #speedControls, body.ended #speedControls { display:none; }
   /* Saaf menu/finish: score wali plates sirf khel ke dauran; Pause bhi tabhi */
   body.menu #hudRow, body.ended #hudRow { display:none; }
   body.menu #btnPause, body.ended #btnPause { display:none; }
   button:focus-visible { outline:3px solid #ffd97a; outline-offset:2px; }
-  body.paused #controls { opacity:.35; }
-  .ctlGrid { display:grid; grid-template-columns:1fr 1fr; gap:9px; pointer-events:auto; }
-  .ctl.small { width:70px; height:70px; font-size:12px; }
-  .ctl.small .arr { font-size:19px; }
+  body.paused #controls, body.paused #speedControls { opacity:.35; }
   .ctl.jump { background:radial-gradient(circle at 35% 30%, rgba(20,140,95,.92), rgba(8,64,46,.9) 70%); }
   .ctl.slide { background:radial-gradient(circle at 35% 30%, rgba(90,50,140,.92), rgba(40,18,66,.9) 70%); }
   /* power-up pills: Magnet / Shield / Boost */
@@ -127,10 +137,10 @@
   #comboWrap.show { opacity:1; transform:translateX(-50%) scale(1); }
   #comboText { font-size:15px; font-weight:800; letter-spacing:.04em; color:#ffe9b0; white-space:nowrap; }
   #comboTrack { height:4px; border-radius:99px; background:rgba(0,0,0,.45); margin-top:4px; overflow:hidden; }
-  #comboFill { height:100%; width:100%; background:linear-gradient(90deg,#e9bc55,#ffb84d); border-radius:99px; }
-  /* minimap: manzil tak ka naqsha */
+  #comboFill { height:100%; width:100%; background:linear-gradient(90deg,#e9bc55,#ffb84d); border-radius:99px; transform-origin:left center; will-change:transform; }
+  /* minimap: manzil tak ka naqsha (bayein side, taake Race/Brake se na takraye) */
   #minimap {
-    position:fixed; z-index:9; right:12px; top:31%; height:34vh; width:30px; pointer-events:none;
+    position:fixed; z-index:9; left:12px; top:31%; height:34vh; width:30px; pointer-events:none;
     transition:opacity .3s;
     border-radius:99px; border:1px solid rgba(217,164,65,.5);
     background:linear-gradient(180deg, rgba(62,26,80,.78), rgba(16,8,26,.78));
@@ -215,9 +225,11 @@
     font-size:13px; line-height:1.5;
   }
   @media (max-width:480px) {
-    .ctl { width:72px; height:72px; font-size:12px; }
-    .ctl.small { width:66px; height:66px; font-size:11.5px; }
-    .ctlGrid { gap:8px; }
+    /* Buttons baray hi rahein gay (vw ke hisaab se), sirf harf thoday chhotay */
+    .ctl { font-size:13.5px; }
+    .ctl .arr { font-size:25px; }
+    .ctlGroup { gap:8px; }
+    #speedControls { right:10px; gap:9px; }
     #powerWrap { top:calc(136px + env(safe-area-inset-top, 0px)); }
     .powerPill { font-size:11px; padding:4px 10px; }
     .plate .val { font-size:17px; }
@@ -232,7 +244,7 @@
     .bigBtn { min-height:48px; margin-top:8px; font-size:16px; }
     #comboWrap { top:calc(92px + env(safe-area-inset-top, 0px)); padding:5px 13px 7px; }
     #comboText { font-size:13.5px; }
-    #minimap { width:24px; right:10px; height:30vh; top:33%; }
+    #minimap { width:24px; left:10px; height:30vh; top:33%; }
     #miniLab { font-size:8px; }
     .howGrid .how .tx { font-size:10px; }
   }
@@ -243,6 +255,18 @@
   /* Phone terha (landscape): choti height par card oopar se shuru ho,
      chips aur lambi hidayat chhup jayein taake Start button hamesha dikhe */
   @media (max-height:540px) {
+    /* Terha phone: buttons screen ki oonchai ke hisaab se, raasta nazar aaye.
+       Race/Brake dayein side par oopar-neechay, screen ke andar hi rahein gay */
+    .ctl { width:min(80px, 22vh); height:min(80px, 22vh); font-size:13px; }
+    .ctl .arr { font-size:23px; }
+    #speedControls {
+      bottom: calc(14px + min(80px, 22vh) + 10px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+      gap:8px;
+    }
+    .ctl.speed { width:min(76px, 20.5vh); height:min(76px, 20.5vh); font-size:12.5px; }
+    .ctl.speed .arr { font-size:21px; }
+    #controls { bottom: calc(14px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); }
+    #minimap { height:26vh; top:36%; }
     .card {
       top: calc(58px + env(safe-area-inset-top, 0px)); bottom:auto;
       transform:translateX(-50%);
@@ -320,7 +344,7 @@
   </div>
   <p id="startBest"></p>
   <button class="bigBtn" id="btnStart" type="button">Game Shuru Karain</button>
-  <p class="small">Phone: swipe ya button daba ke rakhein &nbsp;·&nbsp; Computer: Arrow / WASD, Race: Shift</p>
+  <p class="small">Phone: swipe ya button daba ke rakhein &nbsp;·&nbsp; Dayein side <b>Race</b> (tez) / <b>Brake</b> (aahista) &nbsp;·&nbsp; Computer: Arrow / WASD, Race: Shift</p>
   <p class="credits">Design by <b>Shahida Kaleem</b><br>Co-ordinate by <b>Hadia Kaleem</b> — game khel kar galtiyan batayein</p>
 </div>
 
@@ -356,12 +380,17 @@
     <button class="ctl" id="ctlLeft" type="button" aria-label="Left"><span class="arr">◀</span>Left</button>
     <button class="ctl" id="ctlRight" type="button" aria-label="Right"><span class="arr">▶</span>Right</button>
   </div>
-  <div class="ctlGrid">
-    <button class="ctl small slide" id="ctlSlide" type="button" aria-label="Slide — daba ke rakhein"><span class="arr">▼</span>Slide</button>
-    <button class="ctl small jump" id="ctlJump" type="button" aria-label="Jump — daba ke rakhein"><span class="arr">▲</span>Jump</button>
-    <button class="ctl small" id="ctlBrake" type="button" aria-label="Brake"><span class="arr">■</span>Brake</button>
-    <button class="ctl small race" id="ctlRace" type="button" aria-label="Race"><span class="arr">»</span>Race</button>
+  <div class="ctlGroup">
+    <button class="ctl slide" id="ctlSlide" type="button" aria-label="Slide — daba ke rakhein"><span class="arr">▼</span>Slide</button>
+    <button class="ctl jump" id="ctlJump" type="button" aria-label="Jump — daba ke rakhein"><span class="arr">▲</span>Jump</button>
   </div>
+</div>
+
+<!-- Raftaar walay button dayein side par alag, baray aur saaf nazar aanay walay:
+     Race daba ke rakhein to tez, Brake daba ke rakhein to aahista -->
+<div id="speedControls">
+  <button class="ctl speed race" id="ctlRace" type="button" aria-label="Race — daba ke rakhein, raftaar tez"><span class="arr">»</span>Race<small>Tez</small></button>
+  <button class="ctl speed brake" id="ctlBrake" type="button" aria-label="Brake — daba ke rakhein, raftaar aahista"><span class="arr">■</span>Brake<small>Aahista</small></button>
 </div>
 
 <script>
@@ -5085,7 +5114,11 @@ function initGame() {
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.24;
   renderer.shadowMap.enabled = true;
-  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  /* Halki shadow: PCFSoft phone par bhaari parti hai aur game atakta hai.
+     Shadow har doosray frame mein taza hoti hai (loop mein), nazar nahi aata. */
+  renderer.shadowMap.type = THREE.PCFShadowMap;
+  renderer.shadowMap.autoUpdate = false;
+  renderer.shadowMap.needsUpdate = true;
   container.appendChild(renderer.domElement);
   var softwareGL = false;
   try {
@@ -5110,7 +5143,7 @@ function initGame() {
     var t = new THREE.CanvasTexture(c);
     t.colorSpace = THREE.SRGBColorSpace;
     if (repeat) { t.wrapS = t.wrapT = THREE.RepeatWrapping; }
-    t.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+    t.anisotropy = Math.min(4, renderer.capabilities.getMaxAnisotropy());
     return t;
   }
   function speckle(ctx, w, h, n, colors, aMax, sMax) {
@@ -6447,17 +6480,21 @@ function initGame() {
      holdStack mein sab se aakhir mein dabaya gaya action jeet-ta hai. */
   var holdSources = { jump: {}, slide: {} };
   var holdStack = [];
-  /* Quality profiles: pehle particles/shadow/reflection kam hotay hain,
-     resolution sab se aakhir mein girti hai taake image dhundhli na ho. */
+  /* Quality profiles: smoothness pehle. Phone par bhaari resolution aur
+     shadow hi atakkne ki sab se bari wajah thay, is liye Auto halka shuru
+     hota hai; zyada chamak chahiye to Quality: High haath se milta hai. */
   var QUALITY_PROFILES = [
-    { dpr: 2.0,  rain: 650, shadow: 1024, streak: 1,    spray: 2, splash: 0.09 }, /* High */
-    { dpr: 1.9,  rain: 460, shadow: 512,  streak: 1,    spray: 1, splash: 0.14 }, /* Auto shuru: saaf image */
-    { dpr: 1.8,  rain: 300, shadow: 512,  streak: 0.7,  spray: 1, splash: 0 },    /* effects kam, resolution wahi */
-    { dpr: 1.6,  rain: 210, shadow: 0,    streak: 0.4,  spray: 1, splash: 0 },
-    { dpr: 1.35, rain: 140, shadow: 0,    streak: 0,    spray: 0, splash: 0 }     /* Low */
+    { dpr: 1.9,  rain: 520, shadow: 1024, streak: 1,    spray: 2, splash: 0.09 }, /* High (haath se) */
+    { dpr: 1.6,  rain: 340, shadow: 512,  streak: 0.8,  spray: 1, splash: 0.14 }, /* Computer Auto shuru */
+    { dpr: 1.4,  rain: 240, shadow: 0,    streak: 0.5,  spray: 1, splash: 0 },    /* Phone Auto shuru: smooth */
+    { dpr: 1.2,  rain: 160, shadow: 0,    streak: 0,    spray: 1, splash: 0 },
+    { dpr: 1.0,  rain: 100, shadow: 0,    streak: 0,    spray: 0, splash: 0 }     /* Low */
   ];
   var qualityMode = savedQuality || "auto";
-  var autoLevel = softwareGL ? 4 : 1;
+  var isPhoneLike = window.innerWidth < 900 ||
+    (window.matchMedia && window.matchMedia("(pointer: coarse)").matches);
+  var autoStartLevel = softwareGL ? 4 : (isPhoneLike ? 2 : 1);
+  var autoLevel = autoStartLevel;
   var qualityLevel = autoLevel;
   var qualityHigh = qualityLevel <= 1;
   var profile = QUALITY_PROFILES[qualityLevel];
@@ -6495,7 +6532,7 @@ function initGame() {
       ? Math.floor(distance) + " m"
       : Math.min(FINISH, Math.floor(distance)) + " / " + FINISH + " m";
     el.hudTime.textContent = fmtTime(elapsed);
-    el.progressFill.style.width = Math.min(100, distance / FINISH * 100) + "%";
+    el.progressFill.style.transform = "scaleX(" + Math.min(1, distance / FINISH) + ")";
     el.hearts.textContent = "●".repeat(Math.max(0, lives)) + "○".repeat(Math.max(0, 3 - lives));
     el.miniDot.style.bottom = (4 + Math.min(1, distance / FINISH) * 88) + "%";
   }
@@ -6633,7 +6670,7 @@ function initGame() {
     e.active = false; e.obj.visible = false;
     lives--; invuln = 1.8; shake = reducedMotion ? 0.12 : 0.55;
     combo = 0; comboTimer = 0; updateComboUI();
-    speed = Math.min(speed, 7.5);
+    speed = Math.min(speed, 10.5);
     el.flash.style.opacity = reducedMotion ? "0.45" : "1";
     setTimeout(function () { el.flash.style.opacity = "0"; }, 140);
     thud(); blip(180, 70, 0.35, "triangle", 0.16);
@@ -6653,7 +6690,7 @@ function initGame() {
   }
 
   function resetGame() {
-    playerX = 0; velX = 0; speed = 12.5; distance = 0; score = 0; lanternCount = 0;
+    playerX = 0; velX = 0; speed = 16.5; distance = 0; score = 0; lanternCount = 0;
     lives = 3; elapsed = 0; invuln = 0; shake = 0; spawnTimer = 1.2;
     combo = 0; comboTimer = 0; bestMult = 1; nearCount = 0; milestone = 0;
     laneIndex = 0; playerY = 0; velY = 0; grounded = true;
@@ -6762,7 +6799,7 @@ function initGame() {
     document.body.className = "playing";
     el.endCard.style.display = "none";
     invuln = 1.5; spawnTimer = 1.0;
-    speed = Math.max(speed, 16);
+    speed = Math.max(speed, 18.5);
     popup("Endless mode ∞ — raftaar barhti jayegi!");
     chime(4); updateHUD();
   }
@@ -7056,13 +7093,15 @@ function initGame() {
       m.visible = profile.streak > 0;
       if (m.visible) m.material.opacity = m.userData.baseOpacity * profile.streak;
     });
-    fogPlanes.forEach(function (fp) { fp.visible = qualityLevel <= 2; });
+    fogPlanes.forEach(function (fp) { fp.visible = qualityLevel <= 1; });
+    if (profile.shadow > 0) renderer.shadowMap.needsUpdate = true;
     document.getElementById("btnQuality").textContent =
       "Quality: " + (qualityMode === "auto" ? "Auto" : (qualityMode === "high" ? "High" : "Low"));
     resize();
   }
   document.getElementById("btnQuality").addEventListener("click", function () {
     qualityMode = qualityMode === "auto" ? "high" : (qualityMode === "high" ? "low" : "auto");
+    if (qualityMode === "auto") autoLevel = autoStartLevel;
     saveSetting("lanternScooterQuality", qualityMode);
     applyQuality();
     popup(qualityMode === "auto" ? "Quality Auto — phone ke hisaab se khud adjust hogi"
@@ -7153,6 +7192,7 @@ function initGame() {
   var desiredPos = new THREE.Vector3();
   var desiredTarget = new THREE.Vector3();
   var hudTick = 0;
+  var lastSpeedLineOpacity = -1;
 
   function moveEntities(pool, dz, dt, t) {
     pool.forEach(function (e) {
@@ -7171,13 +7211,14 @@ function initGame() {
       speed = state === "menu" ? 3.2 : speed;
     } else if (state === "playing") {
       elapsed += dt;
-      var endlessExtra = endless ? Math.min(9, Math.max(0, distance - FINISH) / 200) : 0;
-      var cruise = 13.8 + Math.min(6.2, distance / FINISH * 6.2) + endlessExtra; /* shuru aahista, manzil tak raftaar */
+      var endlessExtra = endless ? Math.min(10, Math.max(0, distance - FINISH) / 200) : 0;
+      /* Raftaar tez rakhi hai: shuru se hi tez, manzil tak aur tez */
+      var cruise = 17.5 + Math.min(7.5, distance / FINISH * 7.5) + endlessExtra;
       var target = cruise;
-      if (input.race || padRace) target = 27.5 + endlessExtra;
-      if (input.brake || padBrake) target = 7.5 + endlessExtra * 0.3;
-      if (boostTimer > 0) target = 32 + endlessExtra;
-      var accel = boostTimer > 0 ? 18 : ((input.race || padRace) ? 13 : ((input.brake || padBrake) ? 18 : 7.5));
+      if (input.race || padRace) target = 34 + endlessExtra;
+      if (input.brake || padBrake) target = 9 + endlessExtra * 0.3;
+      if (boostTimer > 0) target = 38 + endlessExtra;
+      var accel = boostTimer > 0 ? 20 : ((input.race || padRace) ? 16 : ((input.brake || padBrake) ? 20 : 9.5));
       speed += Math.max(-accel * dt, Math.min(accel * dt, target - speed));
       worldSpeed = speed;
       distance += speed * dt;
@@ -7213,7 +7254,7 @@ function initGame() {
       if (invuln > 0) invuln -= dt;
       if (combo > 0) {
         comboTimer -= dt;
-        el.comboFill.style.width = Math.max(0, comboTimer / 4 * 100) + "%";
+        el.comboFill.style.transform = "scaleX(" + Math.max(0, comboTimer / 4) + ")";
         if (comboTimer <= 0) { combo = 0; updateComboUI(); }
       }
       if (magnetTimer > 0) magnetTimer = Math.max(0, magnetTimer - dt);
@@ -7337,7 +7378,7 @@ function initGame() {
       if (!e.active || state !== "playing" || e.hit) return;
       if (Math.abs(e.obj.position.z) < 1.1 && Math.abs(e.obj.position.x - playerX) < 1.0 && playerY < 0.45) {
         e.hit = true;
-        if (boostTimer <= 0) speed *= 0.64;
+        if (boostTimer <= 0) speed *= 0.72;
         popup("Puddle! Raftaar kam ho gayi");
         blip(420, 180, 0.28, "sine", 0.10);
         emitSpray(playerX, 0.25, 0.9, 20, 3.2, 2.8, 4.5, 0xd8e6f8);
@@ -7594,13 +7635,19 @@ function initGame() {
     camera.lookAt(camTarget);
     /* raftaar par FOV kick aur halki speed lines */
     var fovTarget = baseFov + (state === "playing" && !reducedMotion
-      ? Math.min(8, Math.max(0, (worldSpeed - 17) * 0.55)) : 0);
+      ? Math.min(8, Math.max(0, (worldSpeed - 20) * 0.55)) : 0);
     if (Math.abs(camera.fov - fovTarget) > 0.02) {
       camera.fov += (fovTarget - camera.fov) * Math.min(1, dt * 3.2);
       camera.updateProjectionMatrix();
     }
-    el.speedLines.style.opacity = state === "playing" && !reducedMotion
-      ? String(Math.min(0.32, Math.max(0, (worldSpeed - 19) / 12) * 0.32)) : "0";
+    /* Speed lines ki opacity sirf tab badlein jab asal farq paray —
+       har frame likhne se poori screen dobara paint hoti thi (atakkna) */
+    var slOpacity = state === "playing" && !reducedMotion
+      ? Math.round(Math.min(0.32, Math.max(0, (worldSpeed - 22) / 14) * 0.32) * 25) / 25 : 0;
+    if (slOpacity !== lastSpeedLineOpacity) {
+      lastSpeedLineOpacity = slOpacity;
+      el.speedLines.style.opacity = String(slOpacity);
+    }
 
     /* sun follows for shadows */
     duskSun.position.set(playerX - 18, 22, -26);
@@ -7626,36 +7673,41 @@ function initGame() {
 
   updateHUD();
   if (bestScore > 0) el.startBest.textContent = "Best score: " + bestScore;
-  var fpsFrames = 0, fpsTime = 0, goodWindows = 0;
+  var fpsFrames = 0, fpsTime = 0, goodWindows = 0, frameCount = 0;
   function loop() {
     requestAnimationFrame(loop);
     try {
       var nowMs = performance.now();
       var rawDt = (nowMs - lastNow) / 1000;
-      var dt = Math.min(rawDt, 0.05);
+      /* dt ki had barha di: slow frame par game slow-motion nahi hoga,
+         raftaar asal waqt ke hisaab se rahegi */
+      var dt = Math.min(rawDt, 0.08);
       lastNow = nowMs; elapsedTotal += dt;
       var t = elapsedTotal;
       pollGamepad();
-      /* baray frame ko chhotay hisson mein chalain: harkat naram, takkar pakki */
-      var subSteps = dt > 0.02 ? 2 : 1;
+      /* baray frame ko chhotay hisson mein chalain: harkat naram, takkar pakki
+         (tez raftaar par bhi rukawat ke paar nahi nikalegi) */
+      var subSteps = dt > 0.034 ? 3 : (dt > 0.02 ? 2 : 1);
       for (var ssi = 0; ssi < subSteps; ssi++) step(dt / subSteps, t);
+      /* Shadow har doosray frame mein taza — aadha bojh, farq nazar nahi aata */
+      frameCount++;
+      if (profile.shadow > 0 && frameCount % 2 === 0) renderer.shadowMap.needsUpdate = true;
       renderer.render(scene, camera);
-      /* Auto quality: har ~1 second FPS jaanch — slow ho to foran ek darja neechay
-         (pehle effects, resolution aakhir mein), tez ho to 2 achay window ke baad upar */
-      if (qualityMode === "auto" && rawDt > 0 && rawDt < 0.5 && elapsedTotal > 2) {
+      /* Auto quality: har aadha second FPS jaanch — atakkay to foran halka
+         darja (bohat slow ho to do darjay aik saath), aur wapas oopar sirf
+         tab jab lagataar smooth chale, woh bhi shuru walay darjay se oopar
+         kabhi nahi, taake quality oopar-neechay ho kar jhatkay na de. */
+      if (qualityMode === "auto" && rawDt > 0 && rawDt < 0.5 && elapsedTotal > 1) {
         fpsFrames++; fpsTime += rawDt;
-        if (fpsTime >= 1.0) {
+        if (fpsTime >= 0.5) {
           var fps = fpsFrames / fpsTime;
           fpsFrames = 0; fpsTime = 0;
-          /* Phone par Auto kabhi sab se bhaari darjay (dpr 2 + bari shadow)
-             par nahi jata; garam honay se bachta hai. High haath se milta hai. */
-          var autoFloor = (window.innerWidth < 900 ||
-            (window.matchMedia && window.matchMedia("(pointer: coarse)").matches)) ? 1 : 0;
-          if (fps < 42 && autoLevel < QUALITY_PROFILES.length - 1) {
-            autoLevel++; goodWindows = 0; applyQuality();
-          } else if (fps > 56 && autoLevel > autoFloor) {
+          if (fps < 45 && autoLevel < QUALITY_PROFILES.length - 1) {
+            autoLevel = Math.min(QUALITY_PROFILES.length - 1, autoLevel + (fps < 30 ? 2 : 1));
+            goodWindows = 0; applyQuality();
+          } else if (fps > 57 && autoLevel > autoStartLevel) {
             goodWindows++;
-            if (goodWindows >= 2) { autoLevel--; goodWindows = 0; applyQuality(); }
+            if (goodWindows >= 6) { autoLevel--; goodWindows = 0; applyQuality(); }
           } else {
             goodWindows = 0;
           }
