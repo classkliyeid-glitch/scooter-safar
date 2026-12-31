@@ -34,8 +34,8 @@
   #grade {
     position:fixed; inset:0; pointer-events:none; z-index:5;
     background:
-      radial-gradient(ellipse at 50% 42%, rgba(0,0,0,0) 62%, rgba(24,8,32,.30) 100%),
-      linear-gradient(180deg, rgba(62,20,72,.10) 0%, rgba(0,0,0,0) 26%, rgba(0,0,0,0) 74%, rgba(8,44,34,.16) 100%);
+      radial-gradient(ellipse at 50% 42%, rgba(0,0,0,0) 66%, rgba(24,8,32,.18) 100%),
+      linear-gradient(180deg, rgba(62,20,72,.05) 0%, rgba(0,0,0,0) 26%, rgba(0,0,0,0) 74%, rgba(8,44,34,.09) 100%);
   }
   #speedLines {
     position:fixed; inset:-12%; pointer-events:none; z-index:6; opacity:0;
@@ -66,9 +66,9 @@
   #progressFill { height:100%; width:0%; border-radius:99px; background:linear-gradient(90deg,#0e7a55,#d9a441); transition:width .2s linear; }
   #sysBtns { display:flex; gap:6px; justify-content:flex-end; margin-top:6px; pointer-events:auto; }
   .sysBtn {
-    min-height:44px; padding:6px 14px; border-radius:99px; cursor:pointer;
+    min-height:46px; padding:8px 16px; pointer-events:auto; border-radius:99px; cursor:pointer;
     background:rgba(26,12,38,.88); color:#f3e5c0; border:1px solid rgba(217,164,65,.55);
-    font-family:inherit; font-size:12px; font-weight:700; line-height:1; touch-action:none;
+    font-family:inherit; font-size:12.5px; font-weight:700; line-height:1; touch-action:none;
     box-shadow:0 4px 12px rgba(0,0,0,.4);
   }
   .sysBtn:active { background:rgba(84,36,96,.8); }
@@ -81,13 +81,14 @@
   }
   .ctlGroup { display:flex; gap:10px; pointer-events:auto; }
   .ctl {
-    width:74px; height:74px; border-radius:50%; cursor:pointer; touch-action:none;
+    width:78px; height:78px; pointer-events:auto; border-radius:50%; cursor:pointer; touch-action:none;
     border:2px solid rgba(217,164,65,.75); color:#fdf6e0;
     background:radial-gradient(circle at 35% 30%, rgba(120,60,140,.85), rgba(38,16,54,.88) 70%);
     font-family:inherit; font-size:13px; font-weight:800; line-height:1.15; box-shadow:0 6px 18px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,240,200,.35);
     display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px;
   }
   .ctl .arr { font-size:22px; line-height:1; color:#ffd97a; }
+  .ctl:active { transform:scale(.95); }
   .ctl.held { background:radial-gradient(circle at 35% 30%, rgba(20,140,95,.95), rgba(8,64,46,.92) 70%); transform:scale(.94); }
   .ctl.race { background:radial-gradient(circle at 35% 30%, rgba(190,130,40,.9), rgba(92,54,10,.9) 72%); }
   .ctl.race.held { background:radial-gradient(circle at 35% 30%, rgba(255,190,70,.98), rgba(150,88,14,.95) 72%); }
@@ -98,7 +99,7 @@
   button:focus-visible { outline:3px solid #ffd97a; outline-offset:2px; }
   body.paused #controls { opacity:.35; }
   .ctlGrid { display:grid; grid-template-columns:1fr 1fr; gap:9px; pointer-events:auto; }
-  .ctl.small { width:64px; height:64px; font-size:12px; }
+  .ctl.small { width:70px; height:70px; font-size:12px; }
   .ctl.small .arr { font-size:19px; }
   .ctl.jump { background:radial-gradient(circle at 35% 30%, rgba(20,140,95,.92), rgba(8,64,46,.9) 70%); }
   .ctl.slide { background:radial-gradient(circle at 35% 30%, rgba(90,50,140,.92), rgba(40,18,66,.9) 70%); }
@@ -150,7 +151,7 @@
   .card {
     position:fixed; z-index:20; left:50%; transform:translateX(-50%);
     width:min(94vw, 460px); max-height:calc(100dvh - 76px - max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
-    overflow-y:auto; overscroll-behavior:contain;
+    overflow-y:auto; overscroll-behavior:contain; touch-action:pan-y; pointer-events:auto;
     background:linear-gradient(165deg, rgba(46,20,64,.92), rgba(20,10,34,.94));
     border:1px solid rgba(217,164,65,.65); border-radius:18px;
     box-shadow:0 18px 50px rgba(0,0,0,.65), inset 0 1px 0 rgba(255,240,200,.25);
@@ -214,8 +215,8 @@
     font-size:13px; line-height:1.5;
   }
   @media (max-width:480px) {
-    .ctl { width:68px; height:68px; font-size:12px; }
-    .ctl.small { width:62px; height:62px; font-size:11.5px; }
+    .ctl { width:72px; height:72px; font-size:12px; }
+    .ctl.small { width:66px; height:66px; font-size:11.5px; }
     .ctlGrid { gap:8px; }
     #powerWrap { top:calc(136px + env(safe-area-inset-top, 0px)); }
     .powerPill { font-size:11px; padding:4px 10px; }
@@ -5082,9 +5083,9 @@ function initGame() {
   });
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.10;
+  renderer.toneMappingExposure = 1.24;
   renderer.shadowMap.enabled = true;
-  renderer.shadowMap.type = THREE.PCFShadowMap;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   container.appendChild(renderer.domElement);
   var softwareGL = false;
   try {
@@ -5095,7 +5096,7 @@ function initGame() {
   } catch (e) { softwareGL = false; }
 
   var scene = new THREE.Scene();
-  scene.fog = new THREE.FogExp2(0x3d1e4a, 0.0092); /* door ki rukawat waqt par nazar aaye */ /* volumetric fog feel */
+  scene.fog = new THREE.FogExp2(0x4a2a52, 0.0076); /* door ki rukawat waqt par nazar aaye */ /* volumetric fog feel */
 
   var camera = new THREE.PerspectiveCamera(62, 1, 0.1, 320);
   camera.position.set(4.6, 2.2, 6.6);
@@ -5122,8 +5123,8 @@ function initGame() {
     ctx.globalAlpha = 1;
   }
   var roadTex = canvasTex(512, 512, function (ctx, w, h) {
-    ctx.fillStyle = "#23202e"; ctx.fillRect(0, 0, w, h);
-    speckle(ctx, w, h, 2600, ["#2e2a3c", "#191722", "#3a3550", "#14121e"], 0.5, 2.4);
+    ctx.fillStyle = "#322d42"; ctx.fillRect(0, 0, w, h);
+    speckle(ctx, w, h, 2600, ["#403a55", "#262233", "#4c4568", "#1e1b2a"], 0.5, 2.4);
     /* wet patches */
     for (var i = 0; i < 14; i++) {
       var g = ctx.createRadialGradient(Math.random() * w, Math.random() * h, 2, Math.random() * w, Math.random() * h, 30 + Math.random() * 50);
@@ -5131,12 +5132,12 @@ function initGame() {
       ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
     }
     /* centre dashes */
-    ctx.fillStyle = "rgba(240,220,170,0.5)";
-    ctx.fillRect(w / 2 - 3, 18, 6, 74);
-    ctx.fillRect(w / 2 - 3, 164, 6, 74);
+    ctx.fillStyle = "rgba(248,232,190,0.8)";
+    ctx.fillRect(w / 2 - 4, 18, 8, 74);
+    ctx.fillRect(w / 2 - 4, 164, 8, 74);
     /* edge lines */
-    ctx.fillStyle = "rgba(217,164,65,0.55)";
-    ctx.fillRect(8, 0, 4, h); ctx.fillRect(w - 12, 0, 4, h);
+    ctx.fillStyle = "rgba(233,188,85,0.85)";
+    ctx.fillRect(8, 0, 5, h); ctx.fillRect(w - 13, 0, 5, h);
   }, true);
   roadTex.repeat.set(1, 26);
   var roadRough = canvasTex(128, 128, function (ctx, w, h) {
@@ -5146,20 +5147,20 @@ function initGame() {
   roadRough.repeat.set(1, 26); roadRough.colorSpace = THREE.NoColorSpace;
 
   var stoneTex = canvasTex(512, 512, function (ctx, w, h) {
-    ctx.fillStyle = "#6b5468"; ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = "#816a84"; ctx.fillRect(0, 0, w, h);
     var rowH = 32;
     for (var y = 0; y < h; y += rowH) {
       var off = ((y / rowH) % 2) * 32;
       for (var x = -64; x < w; x += 64) {
-        var tone = 88 + Math.random() * 34;
+        var tone = 122 + Math.random() * 42;
         ctx.fillStyle = "rgb(" + (tone + 22) + "," + (tone - 6) + "," + (tone + 14) + ")";
         ctx.fillRect(x + off + 2, y + 2, 60, rowH - 4);
       }
     }
-    speckle(ctx, w, h, 1500, ["#4a3648", "#8a7086", "#3c2a3e"], 0.35, 2);
+    speckle(ctx, w, h, 1500, ["#6e5468", "#a98aa2", "#5c4458"], 0.3, 2);
     /* rain streaks running down */
     for (var i = 0; i < 16; i++) {
-      ctx.globalAlpha = 0.10 + Math.random() * 0.12;
+      ctx.globalAlpha = 0.05 + Math.random() * 0.07;
       ctx.fillStyle = "#241428";
       ctx.fillRect(Math.random() * w, Math.random() * h * 0.4, 2 + Math.random() * 3, 60 + Math.random() * 140);
     }
@@ -5268,12 +5269,12 @@ function initGame() {
   /* ================= Sky (HDRI-like gradient) ================= */
   var skyTex = canvasTex(64, 512, function (ctx, w, h) {
     var g = ctx.createLinearGradient(0, 0, 0, h);
-    g.addColorStop(0.00, "#160b2a");
-    g.addColorStop(0.34, "#3c1a52");
-    g.addColorStop(0.55, "#6e2a5e");
-    g.addColorStop(0.72, "#b85a4e");
-    g.addColorStop(0.86, "#e89a4e");
-    g.addColorStop(1.00, "#f7c873");
+    g.addColorStop(0.00, "#221240");
+    g.addColorStop(0.34, "#4e2768");
+    g.addColorStop(0.55, "#84406c");
+    g.addColorStop(0.72, "#c96f55");
+    g.addColorStop(0.86, "#f2ac5e");
+    g.addColorStop(1.00, "#ffd48f");
     ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
   });
   var sky = new THREE.Mesh(
@@ -5286,7 +5287,7 @@ function initGame() {
   (function envMap() {
     var tex = canvasTex(512, 256, function (ctx, w, h) {
       var g = ctx.createLinearGradient(0, 0, 0, h);
-      g.addColorStop(0, "#241040"); g.addColorStop(0.42, "#5e2a5e");
+      g.addColorStop(0, "#301856"); g.addColorStop(0.42, "#743a70");
       g.addColorStop(0.55, "#e89a4e"); g.addColorStop(0.62, "#7a4a3a"); g.addColorStop(1, "#1c1026");
       ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
       for (var i = 0; i < 26; i++) { /* lanterns ki garam roshni ke dhabbay */
@@ -5348,8 +5349,8 @@ function initGame() {
   })();
 
   /* ================= Lights ================= */
-  scene.add(new THREE.HemisphereLight(0x9a7cc4, 0x33202a, 1.05));
-  var duskSun = new THREE.DirectionalLight(0xffb066, 1.2);
+  scene.add(new THREE.HemisphereLight(0xc0a4e8, 0x54384a, 1.45));
+  var duskSun = new THREE.DirectionalLight(0xffc07a, 1.65);
   duskSun.position.set(-18, 22, -30);
   duskSun.castShadow = true;
   duskSun.shadow.mapSize.set(1024, 1024);
@@ -5363,31 +5364,31 @@ function initGame() {
   /* ================= Materials (PBR) ================= */
   function std(o) { return new THREE.MeshStandardMaterial(o); }
   var M = {
-    paint: new THREE.MeshPhysicalMaterial({ color: 0x0e7a55, roughness: 0.30, metalness: 0.08, clearcoat: 1.0, clearcoatRoughness: 0.12, envMapIntensity: 1.25 }),
-    paintDark: new THREE.MeshPhysicalMaterial({ color: 0x0a5c40, roughness: 0.36, metalness: 0.08, clearcoat: 0.9, clearcoatRoughness: 0.18, envMapIntensity: 1.1 }),
+    paint: new THREE.MeshPhysicalMaterial({ color: 0x129a6c, roughness: 0.30, metalness: 0.08, clearcoat: 1.0, clearcoatRoughness: 0.12, envMapIntensity: 1.25 }),
+    paintDark: new THREE.MeshPhysicalMaterial({ color: 0x0d7552, roughness: 0.36, metalness: 0.08, clearcoat: 0.9, clearcoatRoughness: 0.18, envMapIntensity: 1.1 }),
     chrome: std({ color: 0xf2f4f6, roughness: 0.16, metalness: 1.0, envMapIntensity: 1.4 }),
     gold: std({ color: 0xd9a441, roughness: 0.28, metalness: 1.0, envMapIntensity: 1.3 }),
     tire: std({ color: 0x17171c, roughness: 0.92, metalness: 0 }),
     leather: std({ color: 0x3d1a3a, roughness: 0.62, metalness: 0.05 }),
-    coat: std({ color: 0x3a1544, roughness: 0.78, metalness: 0 }),
-    trouser: std({ color: 0x23202e, roughness: 0.85, metalness: 0 }),
+    coat: std({ color: 0x55246a, roughness: 0.78, metalness: 0 }),
+    trouser: std({ color: 0x37324a, roughness: 0.85, metalness: 0 }),
     skin: std({ color: 0xc98d64, roughness: 0.6, metalness: 0 }),
     scarf: std({ color: 0xd9a441, roughness: 0.7, metalness: 0.05 }),
     wood: std({ map: woodTex, roughness: 0.82, metalness: 0 }),
     woodDark: std({ map: woodTex, color: 0x9a7a5c, roughness: 0.88, metalness: 0 }),
-    stone: std({ map: stoneTex, bumpMap: stoneTex, bumpScale: 0.6, roughness: 0.9, metalness: 0 }),
+    stone: std({ map: stoneTex, bumpMap: stoneTex, bumpScale: 0.18, roughness: 0.9, metalness: 0 }),
     trim: std({ color: 0xe8d9b8, roughness: 0.75, metalness: 0 }),
     dark: std({ color: 0x1a1220, roughness: 0.9, metalness: 0 }),
-    lampGlass: std({ color: 0xffc46b, emissive: 0xffa83e, emissiveIntensity: 2.6, roughness: 0.4 }),
-    windowLit: std({ map: winTex, emissive: 0xffc978, emissiveMap: winTex, emissiveIntensity: 0.95, roughness: 0.5 }),
+    lampGlass: std({ color: 0xffc46b, emissive: 0xffa83e, emissiveIntensity: 1.9, roughness: 0.4 }),
+    windowLit: std({ map: winTex, emissive: 0xffc978, emissiveMap: winTex, emissiveIntensity: 0.78, roughness: 0.5 }),
     windowDark: std({ color: 0x241a33, roughness: 0.25, metalness: 0.4, envMapIntensity: 0.9 }),
-    lanternCore: std({ color: 0xffb95e, emissive: 0xff9426, emissiveIntensity: 0.92, roughness: 0.5 }),
-    headlamp: std({ color: 0xfff3d0, emissive: 0xffe9b0, emissiveIntensity: 3.4, roughness: 0.3 }),
+    lanternCore: std({ color: 0xffb95e, emissive: 0xff9426, emissiveIntensity: 0.80, roughness: 0.5 }),
+    headlamp: std({ color: 0xfff3d0, emissive: 0xffe9b0, emissiveIntensity: 2.6, roughness: 0.3 }),
     tail: std({ color: 0xff5545, emissive: 0xdd2211, emissiveIntensity: 2.2, roughness: 0.4 }),
     puddle: new THREE.MeshPhysicalMaterial({ color: 0x2c3a66, roughness: 0.05, metalness: 0.1, clearcoat: 1, transparent: true, opacity: 0.88, envMapIntensity: 1.6 })
   };
-  var buildingMats = [0xe2c8d4, 0xcabfdd, 0xe8cdb2, 0xbcccd2, 0xdec0ca, 0xc6b8e2].map(function (c) {
-    return std({ map: stoneTex, bumpMap: stoneTex, bumpScale: 0.5, color: c, roughness: 0.92, metalness: 0 });
+  var buildingMats = [0xe9d2de, 0xd8c8ee, 0xefd8b8, 0xc9dde2, 0xe6c6d4, 0xd4c2ea].map(function (c) {
+    return std({ map: stoneTex, bumpMap: stoneTex, bumpScale: 0.16, color: c, roughness: 0.92, metalness: 0 });
   });
 
   function mesh(geo, mat, x, y, z, parent) {
@@ -5457,16 +5458,16 @@ function initGame() {
   road.receiveShadow = true;
 
   var walkTex = canvasTex(128, 128, function (ctx, w, h) {
-    ctx.fillStyle = "#4c4054"; ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = "#6b5a72"; ctx.fillRect(0, 0, w, h);
     ctx.strokeStyle = "rgba(20,12,28,0.8)"; ctx.lineWidth = 3;
     for (var i = 0; i <= 2; i++) { ctx.beginPath(); ctx.moveTo(0, i * 64); ctx.lineTo(w, i * 64); ctx.stroke(); }
     ctx.beginPath(); ctx.moveTo(64, 0); ctx.lineTo(64, h); ctx.stroke();
-    speckle(ctx, w, h, 800, ["#5e5068", "#382c42", "#6a5a72"], 0.4, 2);
+    speckle(ctx, w, h, 800, ["#7d6c86", "#52445e", "#8a7894"], 0.4, 2);
   }, true);
   walkTex.repeat.set(1, 60);
   [-1, 1].forEach(function (side) {
     var walk = mesh(new THREE.BoxGeometry(1.9, 0.16, 240),
-      std({ map: walkTex, color: 0xcabfd0, roughness: 0.55, metalness: 0.05, envMapIntensity: 0.7 }),
+      std({ map: walkTex, color: 0xe6daee, roughness: 0.55, metalness: 0.05, envMapIntensity: 0.7 }),
       side * 5.55, 0.08, -95, scene);
     walk.receiveShadow = true;
     var curb = mesh(new THREE.BoxGeometry(0.22, 0.2, 240), M.trim, side * 4.68, 0.1, -95, scene);
@@ -5506,7 +5507,7 @@ function initGame() {
       var rr = 0.24 - Math.abs(i - 2.5) * 0.028;
       rib.scale.set(rr / 0.255, rr / 0.255, 0.55);
     }
-    var glow = glowSprite(simple ? 0.85 : 1.05, simple ? 0.30 : 0.40);
+    var glow = glowSprite(simple ? 0.85 : 1.05, simple ? 0.22 : 0.30);
     g.add(glow);
     g.userData.glow = glow;
     g.scale.setScalar(scale || 1);
@@ -6208,7 +6209,8 @@ function initGame() {
   }
 
   /* ================= Audio (synthesised, no files) ================= */
-  var audio = { ctx: null, engine: null, engineGain: null, master: null, rainGain: null, muted: false };
+  var audio = { ctx: null, engine: null, engineSub: null, engineGain: null, master: null,
+                rainGain: null, musicGain: null, muted: false };
   function initAudio() {
     if (audio.ctx) { if (audio.ctx.resume) audio.ctx.resume(); return; }
     try {
@@ -6217,28 +6219,126 @@ function initGame() {
       audio.ctx = new AC();
       audio.master = audio.ctx.createGain();
       audio.master.gain.value = audio.muted ? 0 : 0.9;
-      audio.master.connect(audio.ctx.destination);
+      /* compressor: achanak tez aawaz kaan ko na chubhe */
+      var comp = audio.ctx.createDynamicsCompressor();
+      comp.threshold.value = -18; comp.knee.value = 24; comp.ratio.value = 6;
+      comp.attack.value = 0.004; comp.release.value = 0.18;
+      audio.master.connect(comp); comp.connect(audio.ctx.destination);
+      /* engine: naram triangle + halki neeche wali goonj, ajeeb buzz nahi */
       var osc = audio.ctx.createOscillator();
-      osc.type = "sawtooth"; osc.frequency.value = 62;
+      osc.type = "triangle"; osc.frequency.value = 58;
+      var sub = audio.ctx.createOscillator();
+      sub.type = "sine"; sub.frequency.value = 29;
+      var subGain = audio.ctx.createGain(); subGain.gain.value = 0.55;
       var filter = audio.ctx.createBiquadFilter();
-      filter.type = "lowpass"; filter.frequency.value = 420;
+      filter.type = "lowpass"; filter.frequency.value = 340; filter.Q.value = 0.4;
       var gain = audio.ctx.createGain(); gain.gain.value = 0;
-      osc.connect(filter); filter.connect(gain); gain.connect(audio.master);
-      osc.start();
-      audio.engine = osc; audio.engineGain = gain;
+      osc.connect(filter); sub.connect(subGain); subGain.connect(filter);
+      filter.connect(gain); gain.connect(audio.master);
+      osc.start(); sub.start();
+      audio.engine = osc; audio.engineSub = sub; audio.engineGain = gain;
       /* baarish ki halki awaaz: filtered noise loop */
       var nLen = audio.ctx.sampleRate * 2;
       var nBuf = audio.ctx.createBuffer(1, nLen, audio.ctx.sampleRate);
       var nd = nBuf.getChannelData(0);
-      for (var ni = 0; ni < nLen; ni++) nd[ni] = Math.random() * 2 - 1;
+      var lastN = 0;
+      for (var ni = 0; ni < nLen; ni++) {
+        var white = Math.random() * 2 - 1;
+        lastN = lastN * 0.72 + white * 0.28; /* pink-ish: naram, hiss kam */
+        nd[ni] = lastN * 1.6;
+      }
       var rainSrc = audio.ctx.createBufferSource();
       rainSrc.buffer = nBuf; rainSrc.loop = true;
       var rainFilter = audio.ctx.createBiquadFilter();
-      rainFilter.type = "lowpass"; rainFilter.frequency.value = 850;
-      audio.rainGain = audio.ctx.createGain(); audio.rainGain.gain.value = 0.012;
+      rainFilter.type = "lowpass"; rainFilter.frequency.value = 720;
+      audio.rainGain = audio.ctx.createGain(); audio.rainGain.gain.value = 0.008;
       rainSrc.connect(rainFilter); rainFilter.connect(audio.rainGain); audio.rainGain.connect(audio.master);
       rainSrc.start();
+      startMusic();
     } catch (e) { audio.ctx = null; }
+  }
+
+  /* ===== Music: halki si dhun — pad chords, naram pluck aur bass =====
+     D major pentatonic, 96 bpm, chaar chords ka loop (D, Bm, G, A).
+     Koi file nahi, sab aawaz yahin banti hai. */
+  var music = { step: 0, nextTime: 0, timer: null };
+  var MUSIC_BEAT = 60 / 96, MUSIC_STEP = MUSIC_BEAT / 2; /* eighth note */
+  var CHORDS = [
+    { bass: 73.42,  pad: [146.83, 185.00, 220.00, 277.18] },  /* D  */
+    { bass: 61.74,  pad: [123.47, 146.83, 185.00, 220.00] },  /* Bm */
+    { bass: 49.00,  pad: [98.00, 123.47, 146.83, 185.00] },   /* G  */
+    { bass: 55.00,  pad: [110.00, 138.59, 164.81, 196.00] }   /* A  */
+  ];
+  /* 64 eighth-steps (4 bars) ki dhun; 0 = khamoshi, number = sur ka index */
+  var MELODY_NOTES = [293.66, 329.63, 369.99, 440.00, 493.88, 587.33, 659.25];
+  var MELODY = [
+    5,0,4,0, 3,0,4,5,  0,4,0,3, 2,0,0,0,
+    4,0,3,0, 2,0,3,4,  0,3,0,2, 1,0,0,0,
+    3,0,4,0, 5,0,4,3,  4,0,0,5, 6,0,5,4,
+    5,0,4,3, 4,0,2,0,  3,0,0,0, 0,0,2,3
+  ];
+  function musicNote(freq, t, dur, type, vol, attack) {
+    var o = audio.ctx.createOscillator(), g = audio.ctx.createGain();
+    o.type = type; o.frequency.value = freq;
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(vol, t + (attack || 0.01));
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g); g.connect(audio.musicGain);
+    if (audio.musicEcho) g.connect(audio.musicEcho);
+    o.start(t); o.stop(t + dur + 0.05);
+  }
+  function scheduleMusicStep(stepIdx, t) {
+    var bar = Math.floor(stepIdx / 16) % 4;
+    var inBar = stepIdx % 16;
+    var chord = CHORDS[bar];
+    if (inBar === 0) {
+      /* pad: poora bar naram lehron ki tarah */
+      for (var i = 0; i < chord.pad.length; i++) {
+        musicNote(chord.pad[i], t, MUSIC_BEAT * 4.4, "triangle", 0.020, 0.9);
+      }
+    }
+    if (inBar === 0 || inBar === 8) {
+      musicNote(chord.bass * 2, t, MUSIC_BEAT * 1.8, "sine", 0.055, 0.02);
+    }
+    if (inBar === 12) {
+      musicNote(chord.bass * 3, t, MUSIC_BEAT * 0.9, "sine", 0.028, 0.02);
+    }
+    var m = MELODY[stepIdx % 64];
+    if (m > 0) {
+      var f = MELODY_NOTES[m - 1];
+      musicNote(f, t, 0.85, "triangle", 0.050, 0.008);
+      musicNote(f * 2, t, 0.4, "sine", 0.012, 0.008);
+    }
+  }
+  function startMusic() {
+    if (!audio.ctx || music.timer) return;
+    audio.musicGain = audio.ctx.createGain();
+    audio.musicGain.gain.value = 0.85;
+    var musicFilter = audio.ctx.createBiquadFilter();
+    musicFilter.type = "lowpass"; musicFilter.frequency.value = 2600;
+    audio.musicGain.connect(musicFilter); musicFilter.connect(audio.master);
+    /* halki goonj (echo) taake dhun khuli khuli lage */
+    var delay = audio.ctx.createDelay(1.0);
+    delay.delayTime.value = MUSIC_BEAT * 0.75;
+    var fb = audio.ctx.createGain(); fb.gain.value = 0.30;
+    var wet = audio.ctx.createGain(); wet.gain.value = 0.16;
+    delay.connect(fb); fb.connect(delay); delay.connect(wet); wet.connect(audio.master);
+    audio.musicEcho = delay;
+    music.nextTime = audio.ctx.currentTime + 0.08;
+    music.step = 0;
+    music.timer = setInterval(function () {
+      if (!audio.ctx) return;
+      var now = audio.ctx.currentTime;
+      if (music.nextTime < now - 0.05) music.nextTime = now + 0.05; /* ruk ke chale to wahin se */
+      while (music.nextTime < now + 0.30) {
+        scheduleMusicStep(music.step, music.nextTime);
+        music.step++;
+        music.nextTime += MUSIC_STEP;
+      }
+      /* menu mein halki, khel mein poori, pause mein bohat halki */
+      var lvl = state === "playing" ? 0.95 : (state === "paused" ? 0.22 : 0.70);
+      audio.musicGain.gain.setTargetAtTime(lvl, now, 0.4);
+    }, 90);
   }
   function blip(freqA, freqB, dur, type, vol) {
     if (!audio.ctx || audio.muted) return;
@@ -6290,7 +6390,7 @@ function initGame() {
   var CHIME_SCALE = [880, 1046.5, 1174.7, 1318.5, 1568, 1760, 2093];
   function chime(stepIdx) {
     var f = CHIME_SCALE[Math.min(CHIME_SCALE.length - 1, Math.max(0, stepIdx))];
-    blip(f, f * 1.5, 0.24, "sine", 0.11);
+    blip(f, f * 1.5, 0.24, "sine", 0.085);
     setTimeout(function () { blip(f * 2, f * 2, 0.18, "sine", 0.045); }, 55);
   }
 
@@ -6339,6 +6439,9 @@ function initGame() {
     } catch (e) {}
   }
   var input = { left: false, right: false, race: false, brake: false, jump: false, slide: false };
+  var btnHeld = { left: false, right: false, race: false, brake: false };
+  var keyHeld = { left: false, right: false, race: false, brake: false };
+  function syncInput(key) { input[key] = !!(btnHeld[key] || keyHeld[key]); }
   /* Jump/Slide hold walay hain: har zariya (button, key, swipe) alag ginna hai,
      taake ek chhodne se doosra daba hua button band na ho jaye.
      holdStack mein sab se aakhir mein dabaya gaya action jeet-ta hai. */
@@ -6348,10 +6451,10 @@ function initGame() {
      resolution sab se aakhir mein girti hai taake image dhundhli na ho. */
   var QUALITY_PROFILES = [
     { dpr: 2.0,  rain: 650, shadow: 1024, streak: 1,    spray: 2, splash: 0.09 }, /* High */
-    { dpr: 1.8,  rain: 440, shadow: 512,  streak: 1,    spray: 1, splash: 0.14 }, /* Auto shuru: saaf image */
-    { dpr: 1.8,  rain: 270, shadow: 0,    streak: 0.55, spray: 1, splash: 0 },    /* effects kam, resolution wahi */
-    { dpr: 1.4,  rain: 190, shadow: 0,    streak: 0,    spray: 1, splash: 0 },
-    { dpr: 1.2,  rain: 130, shadow: 0,    streak: 0,    spray: 0, splash: 0 }     /* Low */
+    { dpr: 1.9,  rain: 460, shadow: 512,  streak: 1,    spray: 1, splash: 0.14 }, /* Auto shuru: saaf image */
+    { dpr: 1.8,  rain: 300, shadow: 512,  streak: 0.7,  spray: 1, splash: 0 },    /* effects kam, resolution wahi */
+    { dpr: 1.6,  rain: 210, shadow: 0,    streak: 0.4,  spray: 1, splash: 0 },
+    { dpr: 1.35, rain: 140, shadow: 0,    streak: 0,    spray: 0, splash: 0 }     /* Low */
   ];
   var qualityMode = savedQuality || "auto";
   var autoLevel = softwareGL ? 4 : 1;
@@ -6502,6 +6605,8 @@ function initGame() {
     input.brake = false;
     input.left = false;
     input.right = false;
+    btnHeld.left = btnHeld.right = btnHeld.race = btnHeld.brake = false;
+    keyHeld.left = keyHeld.right = keyHeld.race = keyHeld.brake = false;
     padRace = false;
     padBrake = false;
     if (typeof btnRace !== "undefined" && btnRace) btnRace.classList.remove("held");
@@ -6528,7 +6633,7 @@ function initGame() {
     e.active = false; e.obj.visible = false;
     lives--; invuln = 1.8; shake = reducedMotion ? 0.12 : 0.55;
     combo = 0; comboTimer = 0; updateComboUI();
-    speed = Math.min(speed, 5.5);
+    speed = Math.min(speed, 7.5);
     el.flash.style.opacity = reducedMotion ? "0.45" : "1";
     setTimeout(function () { el.flash.style.opacity = "0"; }, 140);
     thud(); blip(180, 70, 0.35, "triangle", 0.16);
@@ -6548,7 +6653,7 @@ function initGame() {
   }
 
   function resetGame() {
-    playerX = 0; velX = 0; speed = 9; distance = 0; score = 0; lanternCount = 0;
+    playerX = 0; velX = 0; speed = 12.5; distance = 0; score = 0; lanternCount = 0;
     lives = 3; elapsed = 0; invuln = 0; shake = 0; spawnTimer = 1.2;
     combo = 0; comboTimer = 0; bestMult = 1; nearCount = 0; milestone = 0;
     laneIndex = 0; playerY = 0; velY = 0; grounded = true;
@@ -6657,7 +6762,7 @@ function initGame() {
     document.body.className = "playing";
     el.endCard.style.display = "none";
     invuln = 1.5; spawnTimer = 1.0;
-    speed = Math.max(speed, 13);
+    speed = Math.max(speed, 16);
     popup("Endless mode ∞ — raftaar barhti jayegi!");
     chime(4); updateHUD();
   }
@@ -6755,7 +6860,8 @@ function initGame() {
     var activePointers = {};
     function refresh() {
       var held = Object.keys(activePointers).length > 0;
-      input[key] = held;
+      btnHeld[key] = held;
+      syncInput(key);
       btn.classList.toggle("held", held);
     }
     btn.addEventListener("pointerdown", function (e) {
@@ -6774,6 +6880,8 @@ function initGame() {
     btn.addEventListener("pointerup", release);
     btn.addEventListener("pointercancel", release);
     btn.addEventListener("lostpointercapture", release);
+    window.addEventListener("pointerup", release);
+    window.addEventListener("pointercancel", release);
     btn.addEventListener("contextmenu", function (e) { e.preventDefault(); });
     return btn;
   }
@@ -6785,18 +6893,20 @@ function initGame() {
       try { btn.setPointerCapture(e.pointerId); } catch (err) {}
       if (Object.keys(activePointers).length === 0) changeLane(dir);
       activePointers[e.pointerId] = true;
-      input[key] = true; btn.classList.add("held"); initAudio();
+      btnHeld[key] = true; syncInput(key); btn.classList.add("held"); initAudio();
     });
     function release(e) {
       if (e) e.preventDefault();
       delete activePointers[e.pointerId];
       if (Object.keys(activePointers).length === 0) {
-        input[key] = false; btn.classList.remove("held");
+        btnHeld[key] = false; syncInput(key); btn.classList.remove("held");
       }
     }
     btn.addEventListener("pointerup", release);
     btn.addEventListener("pointercancel", release);
     btn.addEventListener("lostpointercapture", release);
+    window.addEventListener("pointerup", release);
+    window.addEventListener("pointercancel", release);
     btn.addEventListener("contextmenu", function (e) { e.preventDefault(); });
     return btn;
   }
@@ -6817,6 +6927,8 @@ function initGame() {
     btn.addEventListener("pointerup", release);
     btn.addEventListener("pointercancel", release);
     btn.addEventListener("lostpointercapture", release);
+    window.addEventListener("pointerup", release);
+    window.addEventListener("pointercancel", release);
     btn.addEventListener("contextmenu", function (e) { e.preventDefault(); });
     return btn;
   }
@@ -6850,25 +6962,25 @@ function initGame() {
       if (e.code === "Enter" || e.code === "Space") { startGame(); return; }
     }
     if (e.repeat) {
-      if (e.code === "ShiftLeft" || e.code === "ShiftRight") input.race = true;
+      if (e.code === "ShiftLeft" || e.code === "ShiftRight") { keyHeld.race = true; syncInput("race"); }
       return;
     }
     initAudio();
-    if (e.code === "ArrowLeft" || e.code === "KeyA") { input.left = true; btnLeft.classList.add("held"); changeLane(-1); }
-    else if (e.code === "ArrowRight" || e.code === "KeyD") { input.right = true; btnRight.classList.add("held"); changeLane(1); }
+    if (e.code === "ArrowLeft" || e.code === "KeyA") { keyHeld.left = true; syncInput("left"); btnLeft.classList.add("held"); changeLane(-1); }
+    else if (e.code === "ArrowRight" || e.code === "KeyD") { keyHeld.right = true; syncInput("right"); btnRight.classList.add("held"); changeLane(1); }
     else if (e.code === "ArrowUp" || e.code === "KeyW" || e.code === "Space") setHold("jump", "key:" + e.code, true);
     else if (e.code === "ArrowDown" || e.code === "KeyS") setHold("slide", "key:" + e.code, true);
-    else if (e.code === "ShiftLeft" || e.code === "ShiftRight" || e.code === "KeyE") { input.race = true; btnRace.classList.add("held"); }
-    else if (e.code === "KeyB") { input.brake = true; btnBrake.classList.add("held"); }
+    else if (e.code === "ShiftLeft" || e.code === "ShiftRight" || e.code === "KeyE") { keyHeld.race = true; syncInput("race"); btnRace.classList.add("held"); }
+    else if (e.code === "KeyB") { keyHeld.brake = true; syncInput("brake"); btnBrake.classList.add("held"); }
     if (e.code === "KeyP" || e.code === "Escape") togglePause();
   });
   window.addEventListener("keyup", function (e) {
-    if (e.code === "ArrowLeft" || e.code === "KeyA") { input.left = false; btnLeft.classList.remove("held"); }
-    else if (e.code === "ArrowRight" || e.code === "KeyD") { input.right = false; btnRight.classList.remove("held"); }
+    if (e.code === "ArrowLeft" || e.code === "KeyA") { keyHeld.left = false; syncInput("left"); btnLeft.classList.remove("held"); }
+    else if (e.code === "ArrowRight" || e.code === "KeyD") { keyHeld.right = false; syncInput("right"); btnRight.classList.remove("held"); }
     else if (e.code === "ArrowUp" || e.code === "KeyW" || e.code === "Space") setHold("jump", "key:" + e.code, false);
     else if (e.code === "ArrowDown" || e.code === "KeyS") setHold("slide", "key:" + e.code, false);
-    else if (e.code === "ShiftLeft" || e.code === "ShiftRight" || e.code === "KeyE") { input.race = false; btnRace.classList.remove("held"); }
-    else if (e.code === "KeyB") { input.brake = false; btnBrake.classList.remove("held"); }
+    else if (e.code === "ShiftLeft" || e.code === "ShiftRight" || e.code === "KeyE") { keyHeld.race = false; syncInput("race"); btnRace.classList.remove("held"); }
+    else if (e.code === "KeyB") { keyHeld.brake = false; syncInput("brake"); btnBrake.classList.remove("held"); }
   });
 
   document.getElementById("btnStart").addEventListener("click", startGame);
@@ -6890,8 +7002,8 @@ function initGame() {
       updateComboUI();
     }
   }
-  document.getElementById("btnPause").addEventListener("click", function () { initAudio(); togglePause(); });
-  document.getElementById("btnResume").addEventListener("click", function () { initAudio(); togglePause(); });
+  document.getElementById("btnPause").addEventListener("click", function () { initAudio(); togglePause(); this.blur(); });
+  document.getElementById("btnResume").addEventListener("click", function () { initAudio(); togglePause(); this.blur(); });
   document.getElementById("btnPauseRestart").addEventListener("click", startGame);
   document.addEventListener("visibilitychange", function () {
     if (document.hidden) {
@@ -6921,6 +7033,7 @@ function initGame() {
     saveSetting("lanternScooterSound", audio.muted ? "off" : "on");
     this.textContent = audio.muted ? "Aawaz: Band" : "Aawaz: On";
     if (audio.master) audio.master.gain.value = audio.muted ? 0 : 0.9;
+    this.blur();
   });
 
   function applyQuality() {
@@ -6955,6 +7068,7 @@ function initGame() {
     popup(qualityMode === "auto" ? "Quality Auto — phone ke hisaab se khud adjust hogi"
       : qualityMode === "high" ? "Quality High — zyada chamak"
       : "Quality Low — phone ke liye halka");
+    this.blur();
   });
 
   /* swipe: ◀ ▶ lane, ▲ jump, ▼ slide — button ke saath multi-touch bhi chalega.
@@ -6974,13 +7088,13 @@ function initGame() {
   renderer.domElement.addEventListener("pointermove", function (e) {
     if (!swipe || swipe.id !== e.pointerId || state !== "playing") return;
     var dx = e.clientX - swipe.x, dy = e.clientY - swipe.y;
-    if (Math.abs(dx) > 28 && Math.abs(dx) >= Math.abs(dy)) {
+    if (Math.abs(dx) > 24 && Math.abs(dx) >= Math.abs(dy)) {
       changeLane(dx > 0 ? 1 : -1);
       swipe.x = e.clientX; swipe.y = e.clientY;
-    } else if (dy < -32) {
+    } else if (dy < -28) {
       swipeHold("jump");
       swipe.x = e.clientX; swipe.y = e.clientY;
-    } else if (dy > 32) {
+    } else if (dy > 28) {
       swipeHold("slide");
       swipe.x = e.clientX; swipe.y = e.clientY;
     }
@@ -7057,13 +7171,13 @@ function initGame() {
       speed = state === "menu" ? 3.2 : speed;
     } else if (state === "playing") {
       elapsed += dt;
-      var endlessExtra = endless ? Math.min(8, Math.max(0, distance - FINISH) / 220) : 0;
-      var cruise = 10.2 + Math.min(5.3, distance / FINISH * 5.3) + endlessExtra; /* shuru aahista, manzil tak raftaar */
+      var endlessExtra = endless ? Math.min(9, Math.max(0, distance - FINISH) / 200) : 0;
+      var cruise = 13.8 + Math.min(6.2, distance / FINISH * 6.2) + endlessExtra; /* shuru aahista, manzil tak raftaar */
       var target = cruise;
-      if (input.race || padRace) target = 23 + endlessExtra;
-      if (input.brake || padBrake) target = 6 + endlessExtra * 0.3;
-      if (boostTimer > 0) target = 28 + endlessExtra;
-      var accel = boostTimer > 0 ? 15 : ((input.race || padRace) ? 9 : ((input.brake || padBrake) ? 16 : 4.5));
+      if (input.race || padRace) target = 27.5 + endlessExtra;
+      if (input.brake || padBrake) target = 7.5 + endlessExtra * 0.3;
+      if (boostTimer > 0) target = 32 + endlessExtra;
+      var accel = boostTimer > 0 ? 18 : ((input.race || padRace) ? 13 : ((input.brake || padBrake) ? 18 : 7.5));
       speed += Math.max(-accel * dt, Math.min(accel * dt, target - speed));
       worldSpeed = speed;
       distance += speed * dt;
@@ -7083,17 +7197,17 @@ function initGame() {
       var steer = (input.right ? 1 : 0) - (input.left ? 1 : 0);
       if (steer !== 0 && steer === prevSteer) {
         laneRepeatTimer -= dt;
-        if (laneRepeatTimer <= 0) { changeLane(steer); laneRepeatTimer = 0.30; }
+        if (laneRepeatTimer <= 0) { changeLane(steer); laneRepeatTimer = 0.26; }
       } else {
-        laneRepeatTimer = 0.30;
+        laneRepeatTimer = 0.26;
       }
       prevSteer = steer;
 
       /* spawning */
-      spawnTimer -= dt * (0.7 + speed / 22);
+      spawnTimer -= dt * (0.7 + speed / 26);
       if (spawnTimer <= 0) {
         spawnRow();
-        spawnTimer = Math.max(0.62, 1.68 - Math.min(1, Math.max(0, (distance - 60) / FINISH)) * 0.72 -
+        spawnTimer = Math.max(0.58, 1.60 - Math.min(1, Math.max(0, (distance - 60) / FINISH)) * 0.68 -
           (endless ? Math.min(0.3, (distance - FINISH) / 3000) : 0)) * (0.85 + Math.random() * 0.4);
       }
       if (invuln > 0) invuln -= dt;
@@ -7120,7 +7234,7 @@ function initGame() {
     if (state !== "paused") {
       var prevPlayerX = playerX;
       var laneTargetX = LANES[laneIndex + 1];
-      playerX += (laneTargetX - playerX) * damp(14, dt);
+      playerX += (laneTargetX - playerX) * damp(16, dt);
       if (Math.abs(laneTargetX - playerX) < 0.01) playerX = laneTargetX;
       velX = dt > 0 ? THREE.MathUtils.clamp((playerX - prevPlayerX) / dt, -12, 12) : 0;
       /* jump physics: Jump daba rahe to scooter oopar ja kar wahin ruki rahegi
@@ -7129,7 +7243,7 @@ function initGame() {
       if (jumpingNow()) {
         grounded = false;
         var hoverDy = HOVER_Y - playerY;
-        var targetVelY = THREE.MathUtils.clamp(hoverDy * 7, -2.2, 7.5);
+        var targetVelY = THREE.MathUtils.clamp(hoverDy * 7, -2.2, 8.5);
         velY += (targetVelY - velY) * damp(10, dt);
         playerY += velY * dt;
         if (Math.abs(HOVER_Y - playerY) < 0.02 && Math.abs(velY) < 0.3) {
@@ -7223,7 +7337,7 @@ function initGame() {
       if (!e.active || state !== "playing" || e.hit) return;
       if (Math.abs(e.obj.position.z) < 1.1 && Math.abs(e.obj.position.x - playerX) < 1.0 && playerY < 0.45) {
         e.hit = true;
-        if (boostTimer <= 0) speed *= 0.55;
+        if (boostTimer <= 0) speed *= 0.64;
         popup("Puddle! Raftaar kam ho gayi");
         blip(420, 180, 0.28, "sine", 0.10);
         emitSpray(playerX, 0.25, 0.9, 20, 3.2, 2.8, 4.5, 0xd8e6f8);
@@ -7465,7 +7579,7 @@ function initGame() {
       camTarget.lerp(desiredTarget, damp(2.5, dt));
     } else {
       var portrait = camera.aspect < 0.85;
-      var speedDrop = Math.min(0.35, Math.max(0, (worldSpeed - 13)) * 0.03);
+      var speedDrop = Math.min(0.38, Math.max(0, (worldSpeed - 16)) * 0.028);
       desiredPos.set(playerX * 0.52 - velX * 0.05, (portrait ? 3.9 : 3.35) - speedDrop, portrait ? 9.4 : 8.2);
       desiredTarget.set(playerX * 0.82 + velX * 0.22, 1.15 + playerY * 0.35, -9);
       camPos.lerp(desiredPos, damp(6.5, dt));
@@ -7480,13 +7594,13 @@ function initGame() {
     camera.lookAt(camTarget);
     /* raftaar par FOV kick aur halki speed lines */
     var fovTarget = baseFov + (state === "playing" && !reducedMotion
-      ? Math.min(7, Math.max(0, (worldSpeed - 14) * 0.6)) : 0);
+      ? Math.min(8, Math.max(0, (worldSpeed - 17) * 0.55)) : 0);
     if (Math.abs(camera.fov - fovTarget) > 0.02) {
       camera.fov += (fovTarget - camera.fov) * Math.min(1, dt * 3.2);
       camera.updateProjectionMatrix();
     }
     el.speedLines.style.opacity = state === "playing" && !reducedMotion
-      ? String(Math.min(0.32, Math.max(0, (worldSpeed - 16) / 11) * 0.32)) : "0";
+      ? String(Math.min(0.32, Math.max(0, (worldSpeed - 19) / 12) * 0.32)) : "0";
 
     /* sun follows for shadows */
     duskSun.position.set(playerX - 18, 22, -26);
@@ -7495,11 +7609,13 @@ function initGame() {
     /* engine sound */
     if (audio.ctx && audio.engine && !audio.muted) {
       var on = state === "playing" || state === "menu";
-      audio.engine.frequency.value = 52 + worldSpeed * 4.6 + (input.race ? 14 : 0);
-      var gTarget = on ? 0.020 + worldSpeed * 0.0011 : 0;
+      var engFreq = 46 + worldSpeed * 3.3 + (input.race ? 9 : 0);
+      audio.engine.frequency.value = engFreq;
+      if (audio.engineSub) audio.engineSub.frequency.value = engFreq / 2;
+      var gTarget = on ? 0.011 + worldSpeed * 0.00065 : 0;
       audio.engineGain.gain.value += (gTarget - audio.engineGain.gain.value) * Math.min(1, dt * 6);
       if (audio.rainGain) {
-        var rTarget = state === "paused" ? 0.005 : 0.012 + worldSpeed * 0.00035;
+        var rTarget = state === "paused" ? 0.003 : 0.007 + worldSpeed * 0.00022;
         audio.rainGain.gain.value += (rTarget - audio.rainGain.gain.value) * Math.min(1, dt * 3);
       }
     }
@@ -7520,7 +7636,9 @@ function initGame() {
       lastNow = nowMs; elapsedTotal += dt;
       var t = elapsedTotal;
       pollGamepad();
-      step(dt, t);
+      /* baray frame ko chhotay hisson mein chalain: harkat naram, takkar pakki */
+      var subSteps = dt > 0.02 ? 2 : 1;
+      for (var ssi = 0; ssi < subSteps; ssi++) step(dt / subSteps, t);
       renderer.render(scene, camera);
       /* Auto quality: har ~1 second FPS jaanch — slow ho to foran ek darja neechay
          (pehle effects, resolution aakhir mein), tez ho to 2 achay window ke baad upar */
@@ -7533,9 +7651,9 @@ function initGame() {
              par nahi jata; garam honay se bachta hai. High haath se milta hai. */
           var autoFloor = (window.innerWidth < 900 ||
             (window.matchMedia && window.matchMedia("(pointer: coarse)").matches)) ? 1 : 0;
-          if (fps < 48 && autoLevel < QUALITY_PROFILES.length - 1) {
+          if (fps < 42 && autoLevel < QUALITY_PROFILES.length - 1) {
             autoLevel++; goodWindows = 0; applyQuality();
-          } else if (fps > 58 && autoLevel > autoFloor) {
+          } else if (fps > 56 && autoLevel > autoFloor) {
             goodWindows++;
             if (goodWindows >= 2) { autoLevel--; goodWindows = 0; applyQuality(); }
           } else {
