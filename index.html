@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ur">
+<html lang="en">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
@@ -10,13 +10,13 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; media-src 'none'; connect-src 'none'; font-src 'none'; worker-src 'none'; object-src 'none'; manifest-src 'none'; base-uri 'none'; form-action 'none'" />
 <meta name="referrer" content="no-referrer" />
 <meta name="author" content="Shahida Kaleem" />
-<meta name="description" content="Scooter Safar — baarish ke baad wali purani gali mein lantern pohanchayein. Design by Shahida Kaleem, Co-ordinate by Hadia Kaleem." />
+<meta name="description" content="Scooter Safar — deliver golden lanterns through an old street after the rain. Design by Shahida Kaleem, Co-ordinate by Hadia Kaleem." />
 <meta property="og:type" content="website" />
 <meta property="og:title" content="Scooter Safar" />
-<meta property="og:description" content="900 meter ki manzil, 3 lanes, jump aur slide — lantern jama karain aur doston se muqabla karain. Design by Shahida Kaleem, Co-ordinate by Hadia Kaleem." />
+<meta property="og:description" content="A 900-metre ride, 3 lanes, jump and slide — collect lanterns and beat your best score. Design by Shahida Kaleem, Co-ordinate by Hadia Kaleem." />
 <meta name="twitter:card" content="summary" />
 <meta name="twitter:title" content="Scooter Safar" />
-<meta name="twitter:description" content="900 meter ki manzil, 3 lanes, jump aur slide — lantern jama karain aur doston se muqabla karain." />
+<meta name="twitter:description" content="A 900-metre ride, 3 lanes, jump and slide — collect lanterns and beat your best score." />
 <link rel="icon" href="data:," />
 <title>Scooter Safar</title>
 <style>
@@ -82,16 +82,16 @@
   }
   .ctlGroup { display:flex; gap:12px; pointer-events:auto; }
   .ctl {
-    position:relative; width:104px; height:104px; pointer-events:auto; border-radius:50%; cursor:pointer; touch-action:none;
+    position:relative; width:112px; height:112px; pointer-events:auto; border-radius:50%; cursor:pointer; touch-action:none;
     border:3px solid rgba(217,164,65,.9); color:#fdf6e0;
     background:radial-gradient(circle at 35% 30%, rgba(120,60,140,.88), rgba(38,16,54,.9) 70%);
-    font-family:inherit; font-size:16px; font-weight:800; line-height:1.15; box-shadow:0 6px 18px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,240,200,.35);
+    font-family:inherit; font-size:18px; font-weight:800; line-height:1.15; box-shadow:0 6px 18px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,240,200,.35);
     display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px;
     transition:transform .05s ease, filter .05s ease, border-color .05s ease;
   }
   /* Nazar aanay walay button se bhi bari chhupi hui dabane wali jagah */
-  .ctl::after { content:""; position:absolute; inset:-8px; border-radius:inherit; }
-  .ctl .arr { font-size:32px; line-height:1; color:#ffd97a; pointer-events:none; }
+  .ctl::after { content:""; position:absolute; inset:-10px; border-radius:inherit; }
+  .ctl .arr { font-size:38px; line-height:1; color:#ffd97a; pointer-events:none; }
   .ctl:active { transform:scale(.94); filter:brightness(1.4); border-color:#ffe9a8; }
   .ctl.held {
     background:radial-gradient(circle at 35% 30%, rgba(28,170,112,.97), rgba(8,74,52,.95) 70%);
@@ -102,14 +102,33 @@
   .ctl.race.held { background:radial-gradient(circle at 35% 30%, rgba(255,190,70,.98), rgba(150,88,14,.95) 72%); }
   .ctl.brake { background:radial-gradient(circle at 35% 30%, rgba(165,60,70,.92), rgba(74,20,34,.92) 72%); }
   .ctl.brake.held { background:radial-gradient(circle at 35% 30%, rgba(230,90,90,.98), rgba(120,30,40,.95) 72%); }
+  .ctl.boost {
+    background:radial-gradient(circle at 35% 28%, rgba(255,150,40,.97), rgba(170,40,10,.95) 72%);
+    border-color:#ffe9a8; letter-spacing:.06em;
+    box-shadow:0 0 0 3px rgba(255,170,60,.35), 0 0 26px rgba(255,120,30,.55), 0 6px 18px rgba(0,0,0,.5);
+  }
+  .ctl.boost.held, .ctl.boost.active {
+    background:radial-gradient(circle at 35% 28%, rgba(255,205,80,1), rgba(220,70,10,.97) 72%);
+    box-shadow:0 0 0 5px rgba(255,220,140,.6), 0 0 40px rgba(255,140,30,.9);
+  }
+  .ctl.boost.empty { filter:grayscale(.65) brightness(.75); box-shadow:0 6px 18px rgba(0,0,0,.5); }
+  .boostMeter {
+    display:block; width:78%; height:11px; margin-top:4px; border-radius:99px;
+    background:rgba(30,8,4,.75); border:1px solid rgba(255,233,168,.85); overflow:hidden; pointer-events:none;
+  }
+  .boostMeterFill {
+    display:block; height:100%; width:100%; border-radius:99px;
+    background:linear-gradient(90deg,#ffb84d,#ffe9a8);
+    transform:scaleX(.7); transform-origin:left center; will-change:transform;
+  }
   /* Raftaar walay button: dayein side par, neechay walay buttons ke oopar,
      hamesha screen ke andar aur saaf nazar aanay walay */
   #speedControls {
     position:fixed; right:12px; z-index:30;
-    bottom: calc(16px + 104px + 14px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+    bottom: calc(16px + 112px + 14px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
     display:flex; flex-direction:column; gap:12px; pointer-events:none; touch-action:none;
   }
-  .ctl.speed { width:104px; height:104px; pointer-events:auto; }
+  .ctl.speed { width:112px; height:112px; pointer-events:auto; }
   .ctl.speed small { font-size:12px; font-weight:700; color:#ffe9b0; line-height:1; pointer-events:none; }
   body.menu #controls, body.ended #controls,
   body.menu #speedControls, body.ended #speedControls { display:none; }
@@ -245,25 +264,26 @@
     }
     .ctlGroup { flex:1; gap:8px; }
     .ctl {
-      flex:1; width:auto; height:112px; border-radius:26px;
-      font-size:17px; border-width:3px;
+      flex:1; width:auto; height:118px; border-radius:26px;
+      font-size:18px; border-width:3px;
     }
     .ctl::after { inset:-6px; }
-    .ctl .arr { font-size:36px; }
+    .ctl .arr { font-size:40px; }
     /* Race/Brake: dayein side par vertical handler, neeche walay
        buttons ke oopar, anguthay ki pohanch mein aur saaf nazar aanay wala */
     #speedControls {
-      left:auto; right:8px; flex-direction:column; gap:12px;
-      bottom: calc(10px + 112px + 14px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+      left:auto; right:8px; flex-direction:column; gap:10px;
+      bottom: calc(10px + 118px + 12px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
     }
     .ctl.speed {
-      flex:none; width:104px; height:104px; border-radius:50%;
-      flex-direction:column; gap:2px; font-size:18px;
+      flex:none; width:112px; height:112px; border-radius:50%;
+      flex-direction:column; gap:2px; font-size:19px;
     }
-    .ctl.speed .arr { font-size:32px; }
+    .ctl.speed .arr { font-size:34px; }
     .ctl.speed small { font-size:12px; }
-    .ctl.race { order:1; }
-    .ctl.brake { order:2; }
+    .ctl.boost { order:1; }
+    .ctl.race { order:2; }
+    .ctl.brake { order:3; }
     .sysBtn { min-height:48px; font-size:13px; padding:8px 14px; }
   }
   @media (max-width:480px) {
@@ -294,20 +314,28 @@
   @media (max-height:540px) {
     /* Terha phone: buttons screen ki oonchai ke hisaab se, raasta nazar aaye.
        Race/Brake dayein side par oopar-neechay, screen ke andar hi rahein gay */
-    .ctl { width:min(96px, 25vh); height:min(96px, 25vh); font-size:14px; }
-    .ctl .arr { font-size:27px; }
+    .ctl { width:min(96px, 25vh); height:min(96px, 25vh); font-size:15px; }
+    .ctl .arr { font-size:29px; }
     #speedControls {
-      right:12px; flex-direction:column; gap:8px;
-      bottom: calc(14px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+      right:10px; flex-direction:column; gap:7px;
+      bottom: calc(10px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
     }
     .ctl.speed { width:min(88px, 23vh); height:min(88px, 23vh); font-size:14px; }
-    .ctl.speed .arr { font-size:26px; }
+    .ctl.speed .arr { font-size:24px; }
+    .ctl.speed small { font-size:10px; }
+    .boostMeter { height:8px; margin-top:2px; }
     /* Neeche walay buttons handler ke bayein rahein, us ke neeche na chhupain */
     #controls {
-      bottom: calc(14px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
-      padding-right: calc(12px + min(88px, 23vh) + 14px);
+      bottom: calc(10px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+      padding-right: calc(10px + min(88px, 23vh) + 12px);
     }
     #minimap { height:26vh; top:36%; }
+    #hud { padding-top: calc(4px + env(safe-area-inset-top, 0px)); }
+    .plate { padding:4px 10px; }
+    .plate .val { font-size:16px; }
+    #hearts { font-size:11px; }
+    #sysBtns { margin-top:4px; }
+    .sysBtn { min-height:36px; padding:6px 12px; font-size:11.5px; }
     .card {
       top: calc(58px + env(safe-area-inset-top, 0px)); bottom:auto;
       transform:translateX(-50%);
@@ -340,29 +368,29 @@
 <div id="hud">
   <div id="hudRow">
     <div class="plate">
-      <div class="lab">Lantern &nbsp;·&nbsp; Score</div>
+      <div class="lab">Lanterns &nbsp;·&nbsp; Score</div>
       <div class="val"><span id="hudLanterns">0</span> <small>·</small> <span id="hudScore">0</span></div>
       <div id="hearts">●●●</div>
     </div>
     <div id="progressWrap">
-      <div id="progressLab"><span id="progressTitle">Manzil</span><span id="hudDist">0 / 900 m</span></div>
+      <div id="progressLab"><span id="progressTitle">Distance</span><span id="hudDist">0 / 900 m</span></div>
       <div id="progressTrack"><div id="progressFill"></div></div>
     </div>
     <div class="plate" style="text-align:right">
-      <div class="lab">Raftaar</div>
+      <div class="lab">Speed</div>
       <div class="val"><span id="hudSpeed">0</span> <small>km/h</small></div>
       <div class="lab" id="hudTime" style="color:#cdbd97">0:00</div>
     </div>
   </div>
   <div id="sysBtns">
     <button class="sysBtn" id="btnQuality" type="button">Quality: Auto</button>
-    <button class="sysBtn" id="btnSound" type="button">Aawaz: On</button>
+    <button class="sysBtn" id="btnSound" type="button">Sound: On</button>
     <button class="sysBtn" id="btnPause" type="button">Pause</button>
   </div>
 </div>
 
 <div id="comboWrap"><div id="comboText">Combo x2</div><div id="comboTrack"><div id="comboFill"></div></div></div>
-<div id="powerWrap"><span class="powerPill" id="pillMagnet">◆ Magnet</span><span class="powerPill" id="pillShield">◆ Shield</span><span class="powerPill" id="pillBoost">◆ Boost</span></div>
+<div id="powerWrap"><span class="powerPill" id="pillMagnet">◆ Magnet</span><span class="powerPill" id="pillShield">◆ Shield</span><span class="powerPill" id="pillBoost">◆ BOOST</span></div>
 <div id="minimap" aria-hidden="true">
   <div class="roadLine"></div>
   <div class="tick" style="top:33%"></div><div class="tick" style="top:66%"></div>
@@ -372,48 +400,48 @@
 
 <div id="startCard" class="card">
   <h1>Scooter <span class="gold">Safar</span></h1>
-  <p class="versionStamp">Version 11</p>
-  <p>Baarish ke baad wali purani gali mein sunehray lantern pohanchayein.</p>
-  <p><b>900 meter</b> ki manzil · 3 lanes · phir <b>Endless</b></p>
+  <p class="versionStamp">Version 12</p>
+  <p>Deliver the golden lanterns through the old street after the rain.</p>
+  <p><b>900 metres</b> · 3 lanes · then <b>Endless Mode</b></p>
   <div class="howGrid">
-    <div class="how"><div class="ic">◀ ▶</div><div class="tx">Lane badlain</div></div>
-    <div class="how"><div class="ic">▲ ▼</div><div class="tx">Jump/Slide daba ke rakhein</div></div>
-    <div class="how"><div class="ic">✦</div><div class="tx">Magnet, Shield, Boost</div></div>
+    <div class="how"><div class="ic">◀ ▶</div><div class="tx">Change lanes</div></div>
+    <div class="how"><div class="ic">▲ ▼</div><div class="tx">Hold Jump / Slide</div></div>
+    <div class="how"><div class="ic">»»</div><div class="tx">Hold BOOST for a speed burst</div></div>
   </div>
   <div class="chips">
-    <span class="chip">3 zindagi</span><span class="chip">Combo x4 tak</span>
-    <span class="chip">Qareeb se guzrain, extra points</span><span class="chip">900m ke baad Endless</span>
+    <span class="chip">3 lives</span><span class="chip">Combo up to x4</span>
+    <span class="chip">Near misses earn bonus points</span><span class="chip">Endless after 900m</span>
   </div>
   <p id="startBest"></p>
   <button class="bigBtn" id="btnStart" type="button">Start Game</button>
-  <p class="small">Phone: neeche baray button daba ke rakhein &nbsp;·&nbsp; <b>Race</b> (tez) aur <b>Brake</b> (aahista) dayein side par &nbsp;·&nbsp; Computer: Arrow / WASD, Race: Shift</p>
-  <p class="credits">Design by <b>Shahida Kaleem</b><br>Co-ordinate by <b>Hadia Kaleem</b> — game khel kar galtiyan batayein</p>
+  <p class="small">Phone: use the big buttons below &nbsp;·&nbsp; <b>BOOST</b>, <b>Race</b> and <b>Brake</b> are on the right side — hold them down &nbsp;·&nbsp; Computer: Arrow keys / WASD, Race: Shift, BOOST: F</p>
+  <p class="credits">Design by <b>Shahida Kaleem</b><br>Co-ordinate by <b>Hadia Kaleem</b></p>
 </div>
 
 <div id="endCard" class="card">
-  <h1 id="endTitle">Manzil Mil Gayi!</h1>
+  <h1 id="endTitle">Finish Reached!</h1>
   <div id="endStars"><span>★</span><span>★</span><span>★</span></div>
   <p id="endMsg"></p>
   <div id="endStats">
     <div class="st"><div class="lab">Score</div><div class="val" id="endScore">0</div></div>
-    <div class="st"><div class="lab">Lantern</div><div class="val" id="endLanterns">0</div></div>
-    <div class="st"><div class="lab">Waqt</div><div class="val" id="endTime">0:00</div></div>
+    <div class="st"><div class="lab">Lanterns</div><div class="val" id="endLanterns">0</div></div>
+    <div class="st"><div class="lab">Time</div><div class="val" id="endTime">0:00</div></div>
     <div class="st"><div class="lab">Best Combo</div><div class="val" id="endCombo">x1</div></div>
-    <div class="st"><div class="lab">Qareeb Se</div><div class="val" id="endNear">0</div></div>
-    <div class="st"><div class="lab">Faasla</div><div class="val" id="endDist">0 m</div></div>
+    <div class="st"><div class="lab">Near Misses</div><div class="val" id="endNear">0</div></div>
+    <div class="st"><div class="lab">Distance</div><div class="val" id="endDist">0 m</div></div>
   </div>
   <p id="bestLine"></p>
-  <button class="bigBtn" id="btnEndless" type="button" style="display:none">Endless Chalain ∞</button>
+  <button class="bigBtn" id="btnEndless" type="button" style="display:none">Play Endless Mode ∞</button>
   <button class="ghostBtn" id="btnRestart" type="button">Restart</button>
-  <a class="ghostBtn shareBtn" id="btnShare" target="_blank" rel="noopener noreferrer" href="https://wa.me/?text=Scooter%20Safar%20khelain!">WhatsApp par Score Share Karain</a>
+  <a class="ghostBtn shareBtn" id="btnShare" target="_blank" rel="noopener noreferrer" href="https://wa.me/?text=Play%20Scooter%20Safar!">Share Score on WhatsApp</a>
   <p class="credits">Design by <b>Shahida Kaleem</b> &nbsp;·&nbsp; Co-ordinate by <b>Hadia Kaleem</b></p>
 </div>
 
 <div id="pauseCard" class="card">
   <h1>Pause</h1>
-  <p>Saans le lein, lantern mehfooz hain.</p>
-  <p class="small">◀ ▶ lane badlain · ▲ Jump daba ke rakhein, oopar rahegi · ▼ Slide daba ke rakhein, neeche rahegi<br>Button chhodte hi Jump/Slide khatam. Race tez, Brake aahista. Swipe karke ungli rakhe rakhein to bhi waisa hi hoga.</p>
-  <button class="bigBtn" id="btnResume" type="button">Wapas Chalain</button>
+  <p>Take a breath — your lanterns are safe.</p>
+  <p class="small">◀ ▶ Change lanes · ▲ Hold Jump to stay in the air · ▼ Hold Slide to stay low<br>Release the button to end Jump or Slide. Hold BOOST for a speed burst, Race to speed up, Brake to slow down. Swiping and holding works too.</p>
+  <button class="bigBtn" id="btnResume" type="button">Resume</button>
   <button class="ghostBtn" id="btnPauseRestart" type="button">Restart</button>
 </div>
 
@@ -423,16 +451,17 @@
     <button class="ctl" id="ctlRight" type="button" aria-label="Right"><span class="arr">▶</span>Right</button>
   </div>
   <div class="ctlGroup">
-    <button class="ctl slide" id="ctlSlide" type="button" aria-label="Slide — daba ke rakhein"><span class="arr">▼</span>Slide</button>
-    <button class="ctl jump" id="ctlJump" type="button" aria-label="Jump — daba ke rakhein"><span class="arr">▲</span>Jump</button>
+    <button class="ctl slide" id="ctlSlide" type="button" aria-label="Slide — hold"><span class="arr">▼</span>Slide</button>
+    <button class="ctl jump" id="ctlJump" type="button" aria-label="Jump — hold"><span class="arr">▲</span>Jump</button>
   </div>
 </div>
 
 <!-- Raftaar walay button dayein side par alag, baray aur saaf nazar aanay walay:
      Race daba ke rakhein to tez, Brake daba ke rakhein to aahista -->
 <div id="speedControls">
-  <button class="ctl speed race" id="ctlRace" type="button" aria-label="Race — daba ke rakhein, raftaar tez"><span class="arr">»</span>Race<small>Tez</small></button>
-  <button class="ctl speed brake" id="ctlBrake" type="button" aria-label="Brake — daba ke rakhein, raftaar aahista"><span class="arr">■</span>Brake<small>Aahista</small></button>
+  <button class="ctl speed boost" id="ctlBoost" type="button" aria-label="BOOST — hold for a speed burst"><span class="arr">»»</span>BOOST<span class="boostMeter"><span class="boostMeterFill" id="boostFill"></span></span><small>Hold</small></button>
+  <button class="ctl speed race" id="ctlRace" type="button" aria-label="Race — hold to speed up"><span class="arr">»</span>Race<small>Hold</small></button>
+  <button class="ctl speed brake" id="ctlBrake" type="button" aria-label="Brake — hold to slow down"><span class="arr">■</span>Brake<small>Hold</small></button>
 </div>
 
 <script>
@@ -5127,10 +5156,10 @@ function initGame() {
     if (errShown) return;
     errShown = true;
     errBox.style.display = "block";
-    errBox.textContent = "Game load mein masla aaya: " + msg + " — page dobara khol kar dekhein.";
+    errBox.textContent = "The game could not load: " + msg + " — please reopen the page.";
   }
   window.addEventListener("error", function (e) { showErr(e.message || "unknown error"); });
-  if (typeof THREE === "undefined") { showErr("3D engine load nahi hua."); return; }
+  if (typeof THREE === "undefined") { showErr("The 3D engine did not load."); return; }
 
   var reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var FINISH = 900;
@@ -5142,15 +5171,15 @@ function initGame() {
     renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance", stencil: false });
   } catch (glErr) {
     errBox.style.display = "block";
-    errBox.textContent = "Is browser mein 3D (WebGL) nahi chal raha, is liye game nahi khul sakta. " +
-      "Meharbani karke Chrome ya kisi naye browser mein kholein.";
+    errBox.textContent = "3D (WebGL) is not available in this browser, so the game cannot open. " +
+      "Please try Chrome or another modern browser.";
     return;
   }
   renderer.domElement.addEventListener("webglcontextlost", function (e) {
     e.preventDefault();
     if (state === "playing") togglePause();
     errBox.style.display = "block";
-    errBox.textContent = "3D screen ruk gayi hai (graphics context lost). Page dobara kholein, game shuru se chalega.";
+    errBox.textContent = "The 3D screen stopped (graphics context lost). Reopen the page to play again.";
   });
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -5313,8 +5342,8 @@ function initGame() {
   });
 
   /* dukaanon ke board — koi asal brand nahi, sirf purani gali ke naam */
-  var signMats = [["CHAI", "#123f31"], ["KITABAIN", "#3d1a4e"], ["PHOOL", "#5e1f3d"],
-                  ["MITHAS", "#6b4210"], ["DARZI", "#173a4a"], ["ATTAR", "#2c1540"]].map(function (cfg) {
+  var signMats = [["TEA", "#123f31"], ["BOOKS", "#3d1a4e"], ["FLOWERS", "#5e1f3d"],
+                  ["SWEETS", "#6b4210"], ["TAILOR", "#173a4a"], ["PERFUME", "#2c1540"]].map(function (cfg) {
     var tex = canvasTex(256, 96, function (ctx, w, h) {
       ctx.fillStyle = cfg[1]; ctx.fillRect(0, 0, w, h);
       ctx.strokeStyle = "#d9a441"; ctx.lineWidth = 5; ctx.strokeRect(7, 7, w - 14, h - 14);
@@ -6479,6 +6508,7 @@ function initGame() {
   var slideBlend = 0, squash = 0;
   var HOVER_Y = 1.42; /* Jump daba ke rakhein to scooter itni oonchai par ruki rahegi */
   var magnetTimer = 0, shieldActive = false, boostTimer = 0, orbStreak = 0;
+  var boostMeter = 70, playerBoosting = false, boostRegenDelay = 0;
   var endless = false, finishedOnce = false, finishStars = 0, nextMilestone = 300;
   var endedAt = 0; /* result screen ke 1 second tak keyboard se restart nahi */
   var powerSpawnDist = 150, powerCount = 0, laneRepeatTimer = 0, prevSteer = 0;
@@ -6498,7 +6528,7 @@ function initGame() {
   } catch (e) { /* storage band ho to default setting chalegi */ }
   if (savedSound) {
     audio.muted = savedSound === "off";
-    document.getElementById("btnSound").textContent = audio.muted ? "Aawaz: Band" : "Aawaz: On";
+    document.getElementById("btnSound").textContent = audio.muted ? "Sound: Off" : "Sound: On";
   }
   function saveSetting(key, value) {
     try { window.localStorage.setItem(key, value); } catch (e) {}
@@ -6515,9 +6545,9 @@ function initGame() {
       window.localStorage.setItem("lanternScooterBestScore", String(clean));
     } catch (e) {}
   }
-  var input = { left: false, right: false, race: false, brake: false, jump: false, slide: false };
-  var btnHeld = { left: false, right: false, race: false, brake: false };
-  var keyHeld = { left: false, right: false, race: false, brake: false };
+  var input = { left: false, right: false, race: false, brake: false, boost: false, jump: false, slide: false };
+  var btnHeld = { left: false, right: false, race: false, brake: false, boost: false };
+  var keyHeld = { left: false, right: false, race: false, brake: false, boost: false };
   function syncInput(key) { input[key] = !!(btnHeld[key] || keyHeld[key]); }
   /* Jump/Slide hold walay hain: har zariya (button, key, swipe) alag ginna hai,
      taake ek chhodne se doosra daba hua button band na ho jaye.
@@ -6529,10 +6559,10 @@ function initGame() {
      hota hai; zyada chamak chahiye to Quality: High haath se milta hai. */
   var QUALITY_PROFILES = [
     { dpr: 1.75, rain: 420, shadow: 1024, streak: 0.8,  spray: 2, splash: 0.12 }, /* High (haath se) */
-    { dpr: 1.4,  rain: 260, shadow: 512,  streak: 0.5,  spray: 1, splash: 0 },    /* Computer Auto shuru */
-    { dpr: 1.25, rain: 110, shadow: 0,    streak: 0,    spray: 1, splash: 0 },    /* Phone Auto shuru: halka, smooth */
-    { dpr: 1.0,  rain: 60,  shadow: 0,    streak: 0,    spray: 0, splash: 0 },
-    { dpr: 0.9,  rain: 30,  shadow: 0,    streak: 0,    spray: 0, splash: 0 }     /* Low */
+    { dpr: 1.4,  rain: 220, shadow: 512,  streak: 0.5,  spray: 1, splash: 0 },    /* Computer Auto shuru */
+    { dpr: 1.25, rain: 70,  shadow: 0,    streak: 0,    spray: 0, splash: 0 },    /* Phone Auto shuru: halka, smooth */
+    { dpr: 1.05, rain: 40,  shadow: 0,    streak: 0,    spray: 0, splash: 0 },
+    { dpr: 0.9,  rain: 0,   shadow: 0,    streak: 0,    spray: 0, splash: 0 }     /* Low */
   ];
   var qualityMode = savedQuality || "auto";
   var isPhoneLike = window.innerWidth < 900 ||
@@ -6551,14 +6581,12 @@ function initGame() {
    "startCard", "endCard", "endTitle", "endMsg", "endScore", "endLanterns", "endTime", "popup", "flash",
    "comboWrap", "comboText", "comboFill", "miniDot", "speedLines", "pauseCard",
    "endStars", "endCombo", "endNear", "bestLine", "startBest", "endDist", "progressTitle",
-   "pillMagnet", "pillShield", "pillBoost"]
+   "pillMagnet", "pillShield", "pillBoost", "boostFill"]
     .forEach(function (id) { el[id] = document.getElementById(id); });
 
   var popupTimer = null;
   function popup(text) {
     el.popup.textContent = text;
-    el.popup.classList.remove("show");
-    void el.popup.offsetWidth;
     el.popup.classList.add("show");
     if (popupTimer) clearTimeout(popupTimer);
     popupTimer = setTimeout(function () { el.popup.classList.remove("show"); }, 950);
@@ -6578,7 +6606,7 @@ function initGame() {
     setText(el.hudLanterns, "lanterns", lanternCount);
     setText(el.hudScore, "score", score);
     setText(el.hudSpeed, "speed", Math.round(speed * 3.1));
-    setText(el.progressTitle, "title", endless ? "Endless ∞" : "Manzil");
+    setText(el.progressTitle, "title", endless ? "Endless ∞" : "Distance");
     setText(el.hudDist, "dist", endless
       ? Math.floor(distance) + " m"
       : Math.min(FINISH, Math.floor(distance)) + " / " + FINISH + " m");
@@ -6593,7 +6621,7 @@ function initGame() {
   }
   function updateComboUI() {
     if (combo >= 2 && state === "playing") {
-      el.comboText.textContent = "Combo x" + comboMult() + "  ·  " + combo + " lantern lagataar";
+      setText(el.comboText, "combo", "Combo x" + comboMult() + "  ·  " + combo + " lanterns in a row");
       el.comboWrap.classList.add("show");
     } else {
       el.comboWrap.classList.remove("show");
@@ -6602,10 +6630,20 @@ function initGame() {
 
   function updatePowerUI() {
     el.pillMagnet.classList.toggle("on", magnetTimer > 0);
-    if (magnetTimer > 0) el.pillMagnet.textContent = "◆ Magnet " + Math.ceil(magnetTimer) + "s";
+    if (magnetTimer > 0) setText(el.pillMagnet, "pillMagnet", "◆ Magnet " + Math.ceil(magnetTimer) + "s");
     el.pillShield.classList.toggle("on", shieldActive);
-    el.pillBoost.classList.toggle("on", boostTimer > 0);
-    if (boostTimer > 0) el.pillBoost.textContent = "◆ Boost " + Math.ceil(boostTimer) + "s";
+    var boostingNow = playerBoosting || boostTimer > 0;
+    el.pillBoost.classList.toggle("on", boostingNow);
+    if (boostingNow) setText(el.pillBoost, "pillBoost", "◆ BOOST!");
+    var meterScale = Math.round(Math.max(0, Math.min(100, boostMeter))) / 100;
+    if (hudCache.boostMeter !== meterScale) {
+      hudCache.boostMeter = meterScale;
+      if (el.boostFill) el.boostFill.style.transform = "scaleX(" + meterScale + ")";
+    }
+    if (typeof btnBoost !== "undefined" && btnBoost) {
+      btnBoost.classList.toggle("active", boostingNow);
+      btnBoost.classList.toggle("empty", boostMeter <= 0.5 && !boostingNow);
+    }
   }
   /* ===== Runner actions: lane snap, jump, slide ===== */
   function changeLane(dir, fromBuffer) {
@@ -6695,12 +6733,15 @@ function initGame() {
     /* Race/Brake/Left/Right bhi saaf: window badalne par koi input atka na rahe */
     input.race = false;
     input.brake = false;
+    input.boost = false;
+    playerBoosting = false;
     input.left = false;
     input.right = false;
-    btnHeld.left = btnHeld.right = btnHeld.race = btnHeld.brake = false;
-    keyHeld.left = keyHeld.right = keyHeld.race = keyHeld.brake = false;
+    btnHeld.left = btnHeld.right = btnHeld.race = btnHeld.brake = btnHeld.boost = false;
+    keyHeld.left = keyHeld.right = keyHeld.race = keyHeld.brake = keyHeld.boost = false;
     padRace = false;
     padBrake = false;
+    if (typeof btnBoost !== "undefined" && btnBoost) btnBoost.classList.remove("held");
     if (typeof btnRace !== "undefined" && btnRace) btnRace.classList.remove("held");
     if (typeof btnBrake !== "undefined" && btnBrake) btnBrake.classList.remove("held");
     if (typeof btnLeft !== "undefined" && btnLeft) btnLeft.classList.remove("held");
@@ -6709,29 +6750,29 @@ function initGame() {
   }
   function handleCrash(e, kind) {
     /* boost mein crate/rukawat toot jati hai */
-    if (boostTimer > 0 && (kind === "crate" || kind === "barrier" || kind === "sign")) {
+    if ((boostTimer > 0 || playerBoosting) && (kind === "crate" || kind === "barrier" || kind === "sign")) {
       e.active = false; e.obj.visible = false;
-      score += 50; popup("Boost se tora! +50");
+      score += 50; popup("Smashed through! +50");
       thud(); emitSpray(playerX, kind === "sign" ? 1.7 : 0.7, 0.4, 16, 3.6, 2.4, 3.6, 0xffd98a);
       updateHUD(); return;
     }
     if (shieldActive) {
       shieldActive = false; invuln = 1.6;
       e.active = false; e.obj.visible = false;
-      popup("Shield ne bacha liya!");
+      popup("Shield saved you!");
       chime(5); emitSpray(playerX, 1.1, 0.4, 18, 3.2, 2.2, 3.2, 0x7fe3bb);
       updatePowerUI(); updateHUD(); return;
     }
     e.active = false; e.obj.visible = false;
     lives--; invuln = 1.8; shake = reducedMotion ? 0.12 : 0.55;
     combo = 0; comboTimer = 0; updateComboUI();
-    speed = Math.min(speed, 10.5);
+    speed = Math.min(speed, 12);
     el.flash.style.opacity = reducedMotion ? "0.45" : "1";
     setTimeout(function () { el.flash.style.opacity = "0"; }, 140);
     thud(); blip(180, 70, 0.35, "triangle", 0.16);
     emitSpray(playerX, 0.6, 0.4, 13, 3.4, 2.2, 3.5, 0xc9a55c);
     if (lives <= 0) { updateHUD(); endGame(false); }
-    else popup("Takkar! Ek zindagi kam (" + lives + " baqi)");
+    else popup("Crash! " + lives + (lives === 1 ? " life" : " lives") + " left");
     updateHUD();
   }
   function nearMissBonus() {
@@ -6739,24 +6780,25 @@ function initGame() {
     var pts = 25 * comboMult();
     score += pts;
     if (combo > 0) comboTimer = Math.min(4, comboTimer + 1.2);
-    popup("Qareeb se guzray! +" + pts);
+    popup("Near miss! +" + pts);
     whoosh(); blip(700, 1050, 0.14, "sine", 0.06);
     updateHUD();
   }
 
   function resetGame() {
-    playerX = 0; velX = 0; speed = 17.5; distance = 0; score = 0; lanternCount = 0;
+    playerX = 0; velX = 0; speed = 21; distance = 0; score = 0; lanternCount = 0;
     lives = 3; elapsed = 0; invuln = 0; shake = 0; spawnTimer = 1.2;
     combo = 0; comboTimer = 0; bestMult = 1; nearCount = 0; milestone = 0;
     laneIndex = 0; playerY = 0; velY = 0; grounded = true;
     slideBlend = 0; squash = 0;
     clearHolds();
     magnetTimer = 0; shieldActive = false; boostTimer = 0; orbStreak = 0;
+    boostMeter = 70; playerBoosting = false; boostRegenDelay = 0;
     endless = false; finishedOnce = false; finishStars = 0; nextMilestone = 300;
     powerSpawnDist = 150; powerCount = 0; laneRepeatTimer = 0; prevSteer = 0;
     laneBufferDir = 0; laneBufferTimer = 0; slideGrace = 0;
     hintedBarrier = false; hintedSign = false; padRace = false; padBrake = false;
-    input.left = input.right = input.race = input.brake = false;
+    input.left = input.right = input.race = input.brake = input.boost = false;
     document.getElementById("btnEndless").style.display = "none";
     updateComboUI(); updatePowerUI();
     clearEntities();
@@ -6777,7 +6819,7 @@ function initGame() {
     el.endCard.style.display = "none";
     el.pauseCard.style.display = "none";
     document.getElementById("btnPause").textContent = "Pause";
-    popup("Chalain! ▲ Jump / ▼ Slide daba ke rakhein");
+    popup("Go! Hold ▲ Jump / ▼ Slide — hold BOOST for speed!");
     blip(520, 880, 0.22, "sine", 0.10);
   }
   function setEndTitle(plain, gold) {
@@ -6798,9 +6840,9 @@ function initGame() {
       finishedOnce = true;
       var bonus = lives * 200 + Math.max(0, 600 - Math.floor(elapsed) * 4);
       score += bonus;
-      setEndTitle("Manzil ", "Mil Gayi!");
-      el.endMsg.textContent = "Aap ne " + lanternCount + " lantern jama kiye aur manzil par pohanch gaye. Bonus: +" + bonus +
-        ". Ab chahein to Endless chalain — raftaar barhti jayegi!";
+      setEndTitle("Finish ", "Reached!");
+      el.endMsg.textContent = "You collected " + lanternCount + " lanterns and reached the finish. Bonus: +" + bonus +
+        ". Now try Endless Mode — the speed keeps rising!";
       blip(660, 990, 0.35, "sine", 0.12);
       setTimeout(function () { blip(880, 1320, 0.4, "sine", 0.12); }, 180);
       stars = 1;
@@ -6809,15 +6851,15 @@ function initGame() {
       finishStars = stars;
       document.getElementById("btnEndless").style.display = "block";
     } else if (endless) {
-      setEndTitle("Safar ", "Khatam!");
-      el.endMsg.textContent = "Endless mein " + Math.floor(distance) + " meter tak pohanchay. " +
-        "Manzil walay " + finishStars + " stars aap ke paas mehfooz hain.";
+      setEndTitle("Ride ", "Over!");
+      el.endMsg.textContent = "You reached " + Math.floor(distance) + " metres in Endless Mode. " +
+        "Your " + finishStars + " finish stars are safe.";
       blip(300, 120, 0.5, "triangle", 0.14);
       stars = finishStars;
       document.getElementById("btnEndless").style.display = "none";
     } else {
-      setEndTitle("Scooter ", "Ruk Gaya");
-      el.endMsg.textContent = "Teen takkar ho gayin. Koi baat nahi — jump, slide aur lane badal kar dobara koshish karain.";
+      setEndTitle("Scooter ", "Crashed");
+      el.endMsg.textContent = "Three crashes. No problem — jump, slide and change lanes, then try again.";
       blip(300, 120, 0.5, "triangle", 0.14);
       if (distance > FINISH * 0.55) stars = 1;
       document.getElementById("btnEndless").style.display = "none";
@@ -6829,7 +6871,7 @@ function initGame() {
     var isBest = score > bestScore;
     if (isBest) { bestScore = score; saveBestScore(); }
     el.bestLine.textContent = isBest
-      ? "Naya best score! Yeh aap ka sab se zyada score hai."
+      ? "New best score! This is your highest score yet."
       : "Best score: " + bestScore;
     el.startBest.textContent = bestScore > 0 ? "Best score: " + bestScore : "";
     el.endScore.textContent = score;
@@ -6838,9 +6880,9 @@ function initGame() {
     el.endCombo.textContent = "x" + bestMult;
     el.endNear.textContent = nearCount;
     el.endDist.textContent = Math.floor(distance) + " m";
-    var shareText = "Main ne Scooter Safar mein " + score + " score banaya, " +
-      lanternCount + " lantern jama kiye aur " + Math.floor(distance) +
-      " meter chalaya! Aap bhi khelain: https://classkliyeid-glitch.github.io/scooter-safar/";
+    var shareText = "I scored " + score + " in Scooter Safar, collected " +
+      lanternCount + " lanterns and rode " + Math.floor(distance) +
+      " metres! Play here: https://classkliyeid-glitch.github.io/scooter-safar/";
     document.getElementById("btnShare").href =
       "https://wa.me/?text=" + encodeURIComponent(shareText);
     el.endCard.style.display = "block";
@@ -6854,8 +6896,8 @@ function initGame() {
     document.body.className = "playing";
     el.endCard.style.display = "none";
     invuln = 1.5; spawnTimer = 1.0;
-    speed = Math.max(speed, 18.5);
-    popup("Endless mode ∞ — raftaar barhti jayegi!");
+    speed = Math.max(speed, 22);
+    popup("Endless Mode ∞ — the speed keeps rising!");
     chime(4); updateHUD();
   }
 
@@ -7020,6 +7062,7 @@ function initGame() {
   var btnRight = bindLane("ctlRight", "right", 1);
   var btnBrake = bindHold("ctlBrake", "brake");
   var btnRace = bindHold("ctlRace", "race");
+  var btnBoost = bindHold("ctlBoost", "boost");
   var btnJump = bindHoldAction("ctlJump", "jump");
   var btnSlide = bindHoldAction("ctlSlide", "slide");
   /* Page scroll, pull-refresh aur pinch-zoom game ke beech mein na aayein.
@@ -7064,6 +7107,7 @@ function initGame() {
     else if (e.code === "ArrowDown" || e.code === "KeyS") setHold("slide", "key:" + e.code, true);
     else if (e.code === "ShiftLeft" || e.code === "ShiftRight" || e.code === "KeyE") { keyHeld.race = true; syncInput("race"); btnRace.classList.add("held"); }
     else if (e.code === "KeyB") { keyHeld.brake = true; syncInput("brake"); btnBrake.classList.add("held"); }
+    else if (e.code === "KeyF" || e.code === "KeyX") { keyHeld.boost = true; syncInput("boost"); btnBoost.classList.add("held"); }
     if (e.code === "KeyP" || e.code === "Escape") togglePause();
   });
   window.addEventListener("keyup", function (e) {
@@ -7073,6 +7117,7 @@ function initGame() {
     else if (e.code === "ArrowDown" || e.code === "KeyS") setHold("slide", "key:" + e.code, false);
     else if (e.code === "ShiftLeft" || e.code === "ShiftRight" || e.code === "KeyE") { keyHeld.race = false; syncInput("race"); btnRace.classList.remove("held"); }
     else if (e.code === "KeyB") { keyHeld.brake = false; syncInput("brake"); btnBrake.classList.remove("held"); }
+    else if (e.code === "KeyF" || e.code === "KeyX") { keyHeld.boost = false; syncInput("boost"); btnBoost.classList.remove("held"); }
   });
 
   document.getElementById("btnStart").addEventListener("click", startGame);
@@ -7083,7 +7128,7 @@ function initGame() {
     if (state === "playing") {
       state = "paused";
       document.body.className = "paused";
-      document.getElementById("btnPause").textContent = "Chalain";
+      document.getElementById("btnPause").textContent = "Resume";
       el.pauseCard.style.display = "block";
       updateComboUI();
     } else if (state === "paused") {
@@ -7123,7 +7168,7 @@ function initGame() {
     initAudio();
     audio.muted = !audio.muted;
     saveSetting("lanternScooterSound", audio.muted ? "off" : "on");
-    this.textContent = audio.muted ? "Aawaz: Band" : "Aawaz: On";
+    this.textContent = audio.muted ? "Sound: Off" : "Sound: On";
     if (audio.master) audio.master.gain.value = audio.muted ? 0 : 0.9;
     this.blur();
   });
@@ -7164,9 +7209,9 @@ function initGame() {
     if (qualityMode === "auto") autoLevel = autoStartLevel;
     saveSetting("lanternScooterQualityV2", qualityMode);
     applyQuality();
-    popup(qualityMode === "auto" ? "Quality Auto — phone ke hisaab se khud adjust hogi"
-      : qualityMode === "high" ? "Quality High — zyada chamak"
-      : "Quality Low — phone ke liye halka");
+    popup(qualityMode === "auto" ? "Quality: Auto — adjusts to your phone"
+      : qualityMode === "high" ? "Quality: High — extra shine"
+      : "Quality: Low — lightest for phones");
     this.blur();
   });
 
@@ -7226,6 +7271,7 @@ function initGame() {
     if (slideBtn !== !!padPrev.slide) { padPrev.slide = slideBtn; setHold("slide", "pad", slideBtn); }
     padRace = btn(7);
     padBrake = btn(6);
+    input.boost = !!(btnHeld.boost || keyHeld.boost || btn(2) || btn(5));
     if (edge("start", btn(9))) {
       initAudio();
       if (state === "menu" || state === "ended") startGame();
@@ -7251,7 +7297,7 @@ function initGame() {
   var camTarget = new THREE.Vector3();
   var desiredPos = new THREE.Vector3();
   var desiredTarget = new THREE.Vector3();
-  var hudTick = 0;
+  var hudTick = 0, decorTick = 0;
   var lastSpeedLineOpacity = -1;
 
   function moveEntities(pool, dz, dt, t) {
@@ -7273,12 +7319,24 @@ function initGame() {
       elapsed += dt;
       var endlessExtra = endless ? Math.min(10, Math.max(0, distance - FINISH) / 200) : 0;
       /* Raftaar tez rakhi hai: shuru se hi tez, manzil tak aur tez */
-      var cruise = 18.5 + Math.min(7.5, distance / FINISH * 7.5) + endlessExtra;
+      var cruise = 21.5 + Math.min(8, distance / FINISH * 8) + endlessExtra;
+      var braking = input.brake || padBrake;
+      var wasBoosting = playerBoosting;
+      playerBoosting = !braking && input.boost && boostMeter > 0;
+      if (playerBoosting) {
+        boostMeter = Math.max(0, boostMeter - 32 * dt);
+        boostRegenDelay = 0.9;
+        if (boostMeter <= 0) popup("Booster empty — collect lanterns to refill!");
+      } else {
+        if (boostRegenDelay > 0) boostRegenDelay = Math.max(0, boostRegenDelay - dt);
+        else boostMeter = Math.min(100, boostMeter + 8 * dt);
+      }
+      if (playerBoosting && !wasBoosting) { whoosh(); blip(440, 1180, 0.32, "sine", 0.10); }
       var target = cruise;
-      if (input.race || padRace) target = 36 + endlessExtra;
-      if (input.brake || padBrake) target = 9 + endlessExtra * 0.3;
-      if (boostTimer > 0) target = 38 + endlessExtra;
-      var accel = boostTimer > 0 ? 20 : ((input.race || padRace) ? 16 : ((input.brake || padBrake) ? 20 : 9.5));
+      if (input.race || padRace) target = 40 + endlessExtra;
+      if (boostTimer > 0 || playerBoosting) target = 47 + endlessExtra;
+      if (braking) target = 10.5 + endlessExtra * 0.3;
+      var accel = (boostTimer > 0 || playerBoosting) ? 30 : ((input.race || padRace) ? 20 : (braking ? 24 : 12));
       speed += Math.max(-accel * dt, Math.min(accel * dt, target - speed));
       worldSpeed = speed;
       distance += speed * dt;
@@ -7325,7 +7383,7 @@ function initGame() {
       if (boostTimer > 0) boostTimer = Math.max(0, boostTimer - dt);
       if (distance >= nextMilestone) {
         if (nextMilestone !== FINISH || endless) {
-          popup(nextMilestone + " meter!" + (endless ? " Endless jaari hai ∞" : " Safar jam gaya hai"));
+          popup(nextMilestone + " metres!" + (endless ? " Endless Mode ∞" : " Great riding!"));
           chime(3);
         }
         nextMilestone += 300;
@@ -7339,7 +7397,7 @@ function initGame() {
     if (state !== "paused") {
       var prevPlayerX = playerX;
       var laneTargetX = LANES[laneIndex + 1];
-      playerX += (laneTargetX - playerX) * damp(19, dt);
+      playerX += (laneTargetX - playerX) * damp(26, dt);
       if (Math.abs(laneTargetX - playerX) < 0.01) playerX = laneTargetX;
       velX = dt > 0 ? THREE.MathUtils.clamp((playerX - prevPlayerX) / dt, -12, 12) : 0;
       /* jump physics: Jump daba rahe to scooter oopar ja kar wahin ruki rahegi
@@ -7415,7 +7473,8 @@ function initGame() {
         if (mult > bestMult) bestMult = mult;
         var pts = 100 * mult;
         score += pts;
-        popup(mult > 1 ? "+" + pts + "  Combo x" + mult + "!" : "+100  Lantern mila!");
+        boostMeter = Math.min(100, boostMeter + 10);
+        popup(mult > 1 ? "+" + pts + "  Combo x" + mult + "!" : "+100  Lantern collected!");
         chime(combo - 1);
         emitSpray(playerX, 1.3, 0.6, 13, 2.6, 1.9, 2.8, 0xffd98a);
         spawnRing(burstRings, e.obj.position.x, 1.35, 0.2);
@@ -7442,8 +7501,8 @@ function initGame() {
       if (!e.active || state !== "playing" || e.hit) return;
       if (Math.abs(e.obj.position.z) < 1.1 && Math.abs(e.obj.position.x - playerX) < 1.0 && playerY < 0.45) {
         e.hit = true;
-        if (boostTimer <= 0) speed *= 0.72;
-        popup("Puddle! Raftaar kam ho gayi");
+        if (boostTimer <= 0 && !playerBoosting) speed *= 0.72;
+        popup("Puddle! Speed reduced");
         blip(420, 180, 0.28, "sine", 0.10);
         emitSpray(playerX, 0.25, 0.9, 20, 3.2, 2.8, 4.5, 0xd8e6f8);
       }
@@ -7470,9 +7529,10 @@ function initGame() {
         e.active = false; e.obj.visible = false;
         orbStreak++;
         score += 10 * comboMult() + 10;
+        boostMeter = Math.min(100, boostMeter + 2);
         if (combo > 0) comboTimer = Math.min(4, comboTimer + 0.6);
         blip(720 + Math.min(12, orbStreak) * 45, 980 + Math.min(12, orbStreak) * 45, 0.1, "sine", 0.035);
-        if (orbStreak % 6 === 0) popup(orbStreak + " orbs lagataar!");
+        if (orbStreak % 6 === 0) popup(orbStreak + " orbs in a row!");
         updateHUD();
       }
     });
@@ -7483,7 +7543,7 @@ function initGame() {
       var z = e.obj.position.z, dx = Math.abs(e.obj.position.x - playerX);
       if (!hintedBarrier && distance < 300 && z < -26 && z > -34 && dx < 1.7) {
         hintedBarrier = true;
-        popup("▲ Jump daba ke rakhein — rukawat ke oopar se guzrain");
+        popup("▲ Hold Jump to clear the barrier");
       }
       if (!e.passed && z > 0.6) {
         e.passed = true;
@@ -7501,12 +7561,12 @@ function initGame() {
       var z = e.obj.position.z, dx = Math.abs(e.obj.position.x - playerX);
       if (!hintedSign && distance < 420 && z < -26 && z > -34 && dx < 1.7) {
         hintedSign = true;
-        popup("▼ Slide daba ke rakhein — board ke neeche se guzrain");
+        popup("▼ Hold Slide to pass under the sign");
       }
       if (!e.passed && z > 0.6) {
         e.passed = true;
         if (dx < 1.05 && slideSafe()) {
-          score += 25; popup("Board ke neeche se nikal gaye! +25"); whoosh(); updateHUD();
+          score += 25; popup("Under the sign! +25"); whoosh(); updateHUD();
         } else if (dx >= 1.05 && dx < 1.9 && speed > 12) nearMissBonus();
       }
       if (Math.abs(z) < 0.78 && dx < 0.96 && invuln <= 0 && !slideSafe()) {
@@ -7525,10 +7585,10 @@ function initGame() {
         e.active = false; e.obj.visible = false;
         if (e.kind === "magnet") {
           magnetTimer = 8;
-          popup("Magnet! Orbs khud kheenchay aayenge");
+          popup("Magnet! Orbs will fly to you");
         } else {
           shieldActive = true;
-          popup("Shield mil gaya! Ek takkar mehfooz");
+          popup("Shield! One crash protected");
         }
         chime(4);
         emitSpray(playerX, 1.3, 0.5, 14, 2.6, 1.9, 2.8, 0xffe9b0);
@@ -7543,8 +7603,9 @@ function initGame() {
       if (Math.abs(e.obj.position.z) < 1.5 && Math.abs(e.obj.position.x - playerX) < 1.05 && playerY < 0.45) {
         e.hit = true;
         boostTimer = 2.4;
+        boostMeter = Math.min(100, boostMeter + 30);
         score += 10;
-        popup("Boost! Raftaar pakar li");
+        popup("BOOST pad! Full speed!");
         whoosh(); blip(440, 1100, 0.3, "sine", 0.09);
         emitSpray(playerX, 0.25, 1.2, 14, 1.6, 1.0, 4.2, 0x7fe3bb);
         updatePowerUI(); updateHUD();
@@ -7564,7 +7625,7 @@ function initGame() {
       1 - squash * 0.45 + slideBlend * 0.07);
     var airPitch = grounded ? 0 : THREE.MathUtils.clamp(-velY * 0.014, -0.16, 0.20);
     scooterBody.rotation.x = airPitch - slideBlend * 0.15 +
-      (input.race && state === "playing" ? -0.02 : (input.brake && state === "playing" ? 0.03 : 0));
+      ((input.race || playerBoosting) && state === "playing" ? -0.03 : (input.brake && state === "playing" ? 0.03 : 0));
     if (scooterBlob) {
       var blobScale = 1 / (1 + playerY * 0.5);
       scooterBlob.scale.set(blobScale, blobScale, 1);
@@ -7596,12 +7657,16 @@ function initGame() {
       l.rotation.z = (i - 1) * 0.14 + Math.sin(t * 5 + i * 2.1) * 0.03 * (1 + worldSpeed / 12);
       if (l.userData.glow) l.userData.glow.material.opacity = 0.32 * flick;
     });
-    segments.forEach(function (seg) {
-      if (seg.lampGlow) seg.lampGlow.material.opacity = 0.6 + Math.sin(t * 9 + seg.group.position.z) * 0.07;
-      seg.stringLanterns.forEach(function (l, i) {
-        l.rotation.z = Math.sin(t * 1.8 + i * 0.9 + seg.group.position.z * 0.1) * 0.07;
+    decorTick += dt;
+    if (qualityLevel <= 1 || decorTick > 0.09) {
+      decorTick = 0;
+      segments.forEach(function (seg) {
+        if (seg.lampGlow) seg.lampGlow.material.opacity = 0.6 + Math.sin(t * 9 + seg.group.position.z) * 0.07;
+        seg.stringLanterns.forEach(function (l, i) {
+          l.rotation.z = Math.sin(t * 1.8 + i * 0.9 + seg.group.position.z * 0.1) * 0.07;
+        });
       });
-    });
+    }
 
     /* wheel spray */
     if ((state === "playing" || state === "menu") && worldSpeed > 7 && profile.spray > 0 && grounded) {
@@ -7617,7 +7682,7 @@ function initGame() {
       sprayPos[i * 3 + 2] += (sprayVel[i * 3 + 2] + worldSpeed * 0.55) * dt;
       if (sprayLife[i] <= 0 || sprayPos[i * 3 + 1] < 0) { sprayLife[i] = 0; sprayPos[i * 3 + 1] = -10; }
     }
-    sprayGeo.attributes.position.needsUpdate = true;
+    if (spray.visible) sprayGeo.attributes.position.needsUpdate = true;
 
     /* rain fall */
     var rainCount = Math.min(RAIN_MAX, profile.rain);
@@ -7632,7 +7697,7 @@ function initGame() {
       }
       if (rainPos[r * 3 + 2] > 10) rainPos[r * 3 + 2] -= 58;
     }
-    rainGeo.attributes.position.needsUpdate = true;
+    if (rain.visible) rainGeo.attributes.position.needsUpdate = true;
 
     /* baarish ke chheentay zameen par */
     if (profile.splash > 0 && state !== "paused") {
@@ -7699,7 +7764,7 @@ function initGame() {
     camera.lookAt(camTarget);
     /* raftaar par FOV kick aur halki speed lines */
     var fovTarget = baseFov + (state === "playing" && !reducedMotion
-      ? Math.min(8, Math.max(0, (worldSpeed - 20) * 0.55)) : 0);
+      ? Math.min(13, Math.max(0, (worldSpeed - 20) * 0.55) + ((playerBoosting || boostTimer > 0) ? 5 : 0)) : 0);
     if (Math.abs(camera.fov - fovTarget) > 0.02) {
       camera.fov += (fovTarget - camera.fov) * Math.min(1, dt * 3.2);
       camera.updateProjectionMatrix();
@@ -7707,7 +7772,8 @@ function initGame() {
     /* Speed lines ki opacity sirf tab badlein jab asal farq paray —
        har frame likhne se poori screen dobara paint hoti thi (atakkna) */
     var slOpacity = state === "playing" && !reducedMotion
-      ? Math.round(Math.min(0.32, Math.max(0, (worldSpeed - 22) / 14) * 0.32) * 25) / 25 : 0;
+      ? Math.round(Math.min(0.42, Math.max(0, (worldSpeed - 24) / 16) * 0.42 +
+        ((playerBoosting || boostTimer > 0) ? 0.14 : 0)) * 25) / 25 : 0;
     if (slOpacity !== lastSpeedLineOpacity) {
       lastSpeedLineOpacity = slOpacity;
       el.speedLines.style.opacity = String(slOpacity);
@@ -7720,7 +7786,7 @@ function initGame() {
     /* engine sound */
     if (audio.ctx && audio.engine && !audio.muted) {
       var on = state === "playing" || state === "menu";
-      var engFreq = 46 + worldSpeed * 3.3 + (input.race ? 9 : 0);
+      var engFreq = 46 + worldSpeed * 3.3 + (input.race ? 9 : 0) + ((playerBoosting || boostTimer > 0) ? 22 : 0);
       audio.engine.frequency.value = engFreq;
       if (audio.engineSub) audio.engineSub.frequency.value = engFreq / 2;
       var gTarget = on ? 0.011 + worldSpeed * 0.00065 : 0;
@@ -7764,11 +7830,11 @@ function initGame() {
          kabhi nahi, taake quality oopar-neechay ho kar jhatkay na de. */
       if (qualityMode === "auto" && rawDt > 0 && rawDt < 0.5 && elapsedTotal > 1) {
         fpsFrames++; fpsTime += rawDt;
-        if (fpsTime >= 0.4) {
+        if (fpsTime >= 0.25) {
           var fps = fpsFrames / fpsTime;
           fpsFrames = 0; fpsTime = 0;
-          if (fps < 50 && autoLevel < QUALITY_PROFILES.length - 1) {
-            autoLevel = Math.min(QUALITY_PROFILES.length - 1, autoLevel + (fps < 32 ? 2 : 1));
+          if (fps < 55 && autoLevel < QUALITY_PROFILES.length - 1) {
+            autoLevel = Math.min(QUALITY_PROFILES.length - 1, autoLevel + (fps < 36 ? 2 : 1));
             goodWindows = 0; applyQuality();
           } else if (fps > 57 && autoLevel > autoStartLevel) {
             goodWindows++;
