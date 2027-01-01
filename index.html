@@ -190,6 +190,7 @@
     font-size:12px; line-height:1.5; color:#cdbd97;
   }
   .credits b { color:#ffd97a; }
+  .card p.versionStamp { margin:1px 0 4px; font-size:11px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:#cdbd97; }
   .chips { display:flex; flex-wrap:wrap; gap:5px; justify-content:center; margin:9px 0 4px; }
   .chip {
     font-size:10.5px; font-weight:700; letter-spacing:.04em; color:#ffe9b0;
@@ -249,18 +250,20 @@
     }
     .ctl::after { inset:-6px; }
     .ctl .arr { font-size:36px; }
+    /* Race/Brake: dayein side par vertical handler, neeche walay
+       buttons ke oopar, anguthay ki pohanch mein aur saaf nazar aanay wala */
     #speedControls {
-      left:8px; right:8px; flex-direction:row; gap:8px;
-      bottom: calc(10px + 112px + 10px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+      left:auto; right:8px; flex-direction:column; gap:12px;
+      bottom: calc(10px + 112px + 14px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
     }
     .ctl.speed {
-      flex:1; width:auto; height:84px; border-radius:22px;
-      flex-direction:row; gap:8px; font-size:19px;
+      flex:none; width:104px; height:104px; border-radius:50%;
+      flex-direction:column; gap:2px; font-size:18px;
     }
-    .ctl.speed .arr { font-size:30px; }
-    .ctl.speed small { font-size:13px; }
-    .ctl.brake { order:1; }
-    .ctl.race { order:2; }
+    .ctl.speed .arr { font-size:32px; }
+    .ctl.speed small { font-size:12px; }
+    .ctl.race { order:1; }
+    .ctl.brake { order:2; }
     .sysBtn { min-height:48px; font-size:13px; padding:8px 14px; }
   }
   @media (max-width:480px) {
@@ -294,12 +297,16 @@
     .ctl { width:min(96px, 25vh); height:min(96px, 25vh); font-size:14px; }
     .ctl .arr { font-size:27px; }
     #speedControls {
-      bottom: calc(14px + min(96px, 25vh) + 10px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
-      gap:8px;
+      right:12px; flex-direction:column; gap:8px;
+      bottom: calc(14px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
     }
-    .ctl.speed { width:min(92px, 24vh); height:min(92px, 24vh); font-size:13.5px; }
-    .ctl.speed .arr { font-size:25px; }
-    #controls { bottom: calc(14px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); }
+    .ctl.speed { width:min(88px, 23vh); height:min(88px, 23vh); font-size:14px; }
+    .ctl.speed .arr { font-size:26px; }
+    /* Neeche walay buttons handler ke bayein rahein, us ke neeche na chhupain */
+    #controls {
+      bottom: calc(14px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+      padding-right: calc(12px + min(88px, 23vh) + 14px);
+    }
     #minimap { height:26vh; top:36%; }
     .card {
       top: calc(58px + env(safe-area-inset-top, 0px)); bottom:auto;
@@ -365,6 +372,7 @@
 
 <div id="startCard" class="card">
   <h1>Scooter <span class="gold">Safar</span></h1>
+  <p class="versionStamp">Version 11</p>
   <p>Baarish ke baad wali purani gali mein sunehray lantern pohanchayein.</p>
   <p><b>900 meter</b> ki manzil · 3 lanes · phir <b>Endless</b></p>
   <div class="howGrid">
@@ -377,8 +385,8 @@
     <span class="chip">Qareeb se guzrain, extra points</span><span class="chip">900m ke baad Endless</span>
   </div>
   <p id="startBest"></p>
-  <button class="bigBtn" id="btnStart" type="button">Game Shuru Karain</button>
-  <p class="small">Phone: neeche baray button daba ke rakhein &nbsp;·&nbsp; <b>Brake</b> (aahista) bayein, <b>Race</b> (tez) dayein &nbsp;·&nbsp; Computer: Arrow / WASD, Race: Shift</p>
+  <button class="bigBtn" id="btnStart" type="button">Start Game</button>
+  <p class="small">Phone: neeche baray button daba ke rakhein &nbsp;·&nbsp; <b>Race</b> (tez) aur <b>Brake</b> (aahista) dayein side par &nbsp;·&nbsp; Computer: Arrow / WASD, Race: Shift</p>
   <p class="credits">Design by <b>Shahida Kaleem</b><br>Co-ordinate by <b>Hadia Kaleem</b> — game khel kar galtiyan batayein</p>
 </div>
 
@@ -396,7 +404,7 @@
   </div>
   <p id="bestLine"></p>
   <button class="bigBtn" id="btnEndless" type="button" style="display:none">Endless Chalain ∞</button>
-  <button class="ghostBtn" id="btnRestart" type="button">Dobara Khelain</button>
+  <button class="ghostBtn" id="btnRestart" type="button">Restart</button>
   <a class="ghostBtn shareBtn" id="btnShare" target="_blank" rel="noopener noreferrer" href="https://wa.me/?text=Scooter%20Safar%20khelain!">WhatsApp par Score Share Karain</a>
   <p class="credits">Design by <b>Shahida Kaleem</b> &nbsp;·&nbsp; Co-ordinate by <b>Hadia Kaleem</b></p>
 </div>
@@ -406,7 +414,7 @@
   <p>Saans le lein, lantern mehfooz hain.</p>
   <p class="small">◀ ▶ lane badlain · ▲ Jump daba ke rakhein, oopar rahegi · ▼ Slide daba ke rakhein, neeche rahegi<br>Button chhodte hi Jump/Slide khatam. Race tez, Brake aahista. Swipe karke ungli rakhe rakhein to bhi waisa hi hoga.</p>
   <button class="bigBtn" id="btnResume" type="button">Wapas Chalain</button>
-  <button class="ghostBtn" id="btnPauseRestart" type="button">Shuru Se Khelain</button>
+  <button class="ghostBtn" id="btnPauseRestart" type="button">Restart</button>
 </div>
 
 <div id="controls">
